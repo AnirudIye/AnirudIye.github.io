@@ -567,8 +567,8 @@ h3 {
 }
 
 /* Certifications, on the experience page below the projects. The two
-   LinkedIn credentials carry issuer and date; the two lifesaving ones
-   are listed as the site has always stated them, name only. */
+   LinkedIn credentials carry issuer and date; the two Lifesaving Society
+   ones carry the issuer and no date. */
 
 .certs { padding: 0 var(--pad-x) 64px; }
 
