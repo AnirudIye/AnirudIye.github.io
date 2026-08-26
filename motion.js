@@ -94,6 +94,15 @@
        by the plot sequence below on its own clock; giving either a mask wipe
        too would be two treatments fighting over one element. */
     all('h2:not([data-particles]):not([data-plot])').forEach(function (el) {
+      /* Same fold gate as the closing paragraph below. On the single page
+         every plain h2 sat deep in the document, so its scrub window began
+         off screen; the page split moved the contact heading into the
+         first desktop viewport, where the window is half consumed at load
+         and the observer settles with the last characters chopped
+         mid-glyph. A heading visible at load stays fully typeset; the
+         wipe runs only where the heading enters from below. */
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+
       var split = splitText(el, { chars: { wrap: 'clip' }, accessible: true });
 
       animate(split.chars, {
@@ -123,7 +132,7 @@
 
      The conceit is a sheet coming off a plotter. Registration marks land on
      the card corners, a plotter head runs down the sheet, and every element it
-     crosses is deposited in amber and settles into its resting colour behind
+     crosses is deposited in violet and settles into its resting colour behind
      it. One idea with synchronised parts rather than four unrelated effects,
      which is what keeps it from reading as busy.
 
@@ -175,7 +184,7 @@
        ease is the difference between deposits that land under the line and
        deposits that trail it.
 
-       lead is the distance from the bar's transform origin down to the amber
+       lead is the distance from the bar's transform origin down to the violet
        hairline along its bottom edge, so the timing follows the edge the
        reader is actually watching rather than the top of an invisible box.
 
@@ -266,9 +275,9 @@
            animates as an inline style and leaves it there, and settling on
            the right value is not the same as leaving the element alone. Two
            things break if it stays. An inline colour outranks every selector
-           without !important, so .live:hover would stop going amber, and
+           without !important, so .live:hover would stop going violet, and
            these are the only two links to the shipped work. And the palette
-           stops being three edits: retuning --sunken or --trace would no
+           stops being three edits: retuning --sunken or --orchid would no
            longer reach an element pinned to the value it happened to have.
            Removing the property restores the stylesheet's own value exactly,
            which is verifiable: the computed colour does not change. */
@@ -280,7 +289,7 @@
         var shot = card.querySelector('.shot');
         if (shot) {
           deposit(shot, {
-            borderColor: ['rgba(224, 160, 60, 0.5)', 'rgba(219, 228, 234, 0.16)'],
+            borderColor: ['rgba(91, 65, 147, 0.5)', 'rgba(61, 47, 87, 0.22)'],
             duration: 420,
             delay: crossAt(shot, cardHeight, lead, cardStart)
           }, 'border-color');
@@ -289,7 +298,7 @@
         var live = card.querySelector('.live');
         if (live) {
           deposit(live, {
-            color: ['rgb(224, 160, 60)', 'rgb(82, 182, 196)'],
+            color: ['rgb(91, 65, 147)', 'rgb(122, 60, 104)'],
             duration: 320,
             delay: crossAt(live, cardHeight, lead, cardStart)
           }, 'color');
@@ -306,7 +315,7 @@
         var chips = stack ? Array.prototype.slice.call(stack.children) : [];
         if (chips.length) {
           animate(chips, {
-            backgroundColor: ['rgba(224, 160, 60, 0.22)', '#142430'],
+            backgroundColor: ['rgba(91, 65, 147, 0.22)', '#efe9f8'],
             duration: 300,
             delay: stagger(44, { start: crossAt(stack, cardHeight, lead, cardStart) }),
             onComplete: function () {
@@ -346,10 +355,20 @@
 
   /* The closing paragraph: word by word, same mask treatment as the
      headings but coarser. Characters on a sentence this long would read as
-     a stunt; words track how someone actually reads it. */
+     a stunt; words track how someone actually reads it.
+
+     Gated on starting below the fold. On the single-page site this
+     paragraph sat deep in the document, so its scrub window always began
+     off screen; on the future page it sits near the top, and at a short
+     viewport the scrub would hold a third of the words hidden at load.
+     The rule this file opens with exists precisely so nobody waits for
+     content already on screen, so when the paragraph is visible at load
+     it stays plainly typeset and the effect only runs where it enters
+     from below, which in practice is the mobile layout. */
   function closing() {
     var el = document.querySelector('.now-block:last-child .body-quiet');
     if (!el) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
 
     var split = splitText(el, { words: { wrap: 'clip' }, accessible: true });
 

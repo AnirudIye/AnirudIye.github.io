@@ -1,10 +1,11 @@
 /* The ambient field.
 
-   One effect, mounted three times at three strengths: behind the intro,
-   behind the work section, and faintly behind the contact section. It is
-   the page's single ambient signature, so it is placed by role rather than
-   painted behind everything, and the sections that carry dense reading are
-   left on clean ground.
+   One effect, mounted where a page has a hero to carry it: a document-level
+   layer behind the header and the first section on the about and experience
+   pages, and a faint mount behind the contact section on the future page.
+   It is the site's single ambient signature, so it is placed by role rather
+   than painted behind everything, and the pages that carry dense reading
+   stay on clean ground.
 
    React Bits' Scanner is a WebGL2 fragment shader running through OGL, and
    47 of its 53 backgrounds are WebGL of one kind or another. Shipping a GL
@@ -22,14 +23,15 @@
      - the travelling sweep envelope, one pass roughly every eight seconds,
        which is what makes it read as a scan rather than a pattern
      - the chromatic split, each line stroked three times at small offsets
-       in cyan, amber and chalk, so edges shimmer through the palette
+       in violet, orchid and mint, so edges shimmer through the palette
 
    Dropped: the diffuse haze term and the pointer sharpening, both of which
    need per-pixel evaluation to look right and neither of which survives at
    the opacity this sits at.
 
-   The palette maps the original violet to pink to white onto this site's
-   trace cyan to signal amber to chalk.
+   The palette keeps the original's violet to pink family, tuned to sit on
+   this site's lavender paper: pastel enough to stay ambient, deep enough
+   that a hairline still registers on a light ground.
 
    Every mount stops when off screen or backgrounded, which the original
    also does and most of the library does not. */
@@ -52,6 +54,7 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = 0;
     var h = 0;
+    var redraw = null;
 
     function resize() {
       var box = host.getBoundingClientRect();
@@ -62,6 +65,14 @@
       canvas.style.width = w + 'px';
       canvas.style.height = h + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      /* Assigning canvas.width erases the bitmap even when the number is
+         unchanged, and a ResizeObserver always delivers one initial
+         callback right after observe(). A mount on the animation loop
+         repaints on the next frame anyway, but a mount that paints once
+         and stops, which is the reduced-motion path, had its only frame
+         wiped milliseconds after drawing it. Whoever owns the surface can
+         register the repaint here. */
+      if (redraw) redraw();
     }
 
     resize();
@@ -72,7 +83,8 @@
       ctx: ctx,
       canvas: canvas,
       width: function () { return w; },
-      height: function () { return h; }
+      height: function () { return h; },
+      onResize: function (fn) { redraw = fn; }
     };
   }
 
@@ -133,7 +145,9 @@
     bandDensity: 11,
     colorSpread: 0.7,
     segments: 46,
-    channels: ['#52b6c4', '#e0a03c', '#dbe4ea']
+    /* Violet, orchid pink, and the mint that echoes the teal accent, so
+       the field carries the same set the type does. */
+    channels: ['#8a75cc', '#c08ab4', '#7fbfae']
   };
 
   /* The shader's signalField, coefficients unchanged. Four sines drifting
@@ -163,10 +177,11 @@
       var t = (seconds + lead) * p.speed;
 
       ctx.clearRect(0, 0, w, h);
-      /* Additive, standing in for the shader's premultiplied output: dark
-         areas stay transparent so this reads as a glow over the page
-         colour rather than a black rectangle sitting on top of it. */
-      ctx.globalCompositeOperation = 'lighter';
+      /* Plain source-over. The dark ground used additive blending so the
+         lines read as a glow, but additive on lavender paper only pushes
+         pixels toward white, which erases the effect. Alpha strokes over a
+         transparent canvas read as drawn lines instead, which suits the
+         paper it now sits on. */
       ctx.lineWidth = 1;
 
       var aspect = w / h;
@@ -212,27 +227,34 @@
       }
 
       ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = 'source-over';
     }
 
-    if (reduced) { draw(0); return; }
+    if (reduced) {
+      /* One still frame, repainted whenever the surface resizes,
+         including the ResizeObserver's guaranteed initial delivery,
+         which otherwise erases the frame drawn here. */
+      surface.onResize(function () { draw(0); });
+      draw(0);
+      return;
+    }
     register(host, draw);
   }
 
   /* The top field runs from the very top of the document down to the
-     bottom of the work section, so the header, the intro and the two
-     project cards all sit on one unbroken piece of it.
+     bottom of whichever section carries the page's hero, so the header and
+     everything above that edge sit on one unbroken piece of it. On the
+     about page that is the intro, and the field stops on the achievement
+     band's seam; on the experience page it is the work section, stopping on
+     the footer's seam. A page with neither (future, resume) gets no top
+     field at all, because those pages are the dense reading and stay on
+     clean ground.
 
-     It cannot be hosted on any of them. The header is a sibling of main
-     rather than a child, so no single element wraps the header and the
-     intro; and .work is capped at --maxw and centred, so a canvas inside
-     it would stop 80px short of each edge on a wide screen while the
-     header above it ran full bleed. This layer is pinned to the document
-     instead, which is edge to edge by construction.
-
-     One canvas rather than two also means the contour lines carry through
-     the intro-to-work seam instead of restarting at it, which is the whole
-     reason it reads as one field.
+     It cannot be hosted on the sections themselves. The header is a
+     sibling of main rather than a child, so no single element wraps the
+     header and the first section; and .work is capped at --maxw and
+     centred, so a canvas inside it would stop 80px short of each edge on a
+     wide screen while the header above it ran full bleed. This layer is
+     pinned to the document instead, which is edge to edge by construction.
 
      Height is measured rather than guessed: the header is not a fixed
      height across breakpoints, and the intro grows when the webfont lands
@@ -241,8 +263,17 @@
     var intro = document.querySelector('.intro');
     var work = document.querySelector('.work');
     var header = document.querySelector('.site-head');
-    var last = work || intro;
-    if (!intro || !last) return null;
+    /* The layer's bottom edge. An explicit data-field-until wins, so a
+       page can pin the field to a section this file has never heard of;
+       otherwise the work section, then the intro. */
+    var last = document.querySelector('[data-field-until]') || work || intro;
+    if (!last) return null;
+
+    /* Where full strength ends and the mask starts easing off: the
+       intro's bottom edge where an intro exists, the header's where one
+       does not. When the hold element is the layer's own end, the hold
+       lands at 100% and the field simply runs full strength throughout. */
+    var hold = intro || header || last;
 
     var field = document.createElement('div');
     field.className = 'hero-bg';
@@ -254,27 +285,27 @@
          page is scrolled to when it recomputes. */
       var scrolled = window.pageYOffset;
       var bottom = last.getBoundingClientRect().bottom + scrolled;
-      var hold = intro.getBoundingClientRect().bottom + scrolled;
+      var holdEdge = hold.getBoundingClientRect().bottom + scrolled;
 
       field.style.height = Math.round(bottom) + 'px';
-      /* Where the field stops being the hero's and starts being the work
+      /* Where the field stops being the hero's and starts being the next
          section's. The mask in the stylesheet holds full strength above
          this and eases to a quieter one below it, so the two readings
          differ without the canvas being cut in half. */
-      field.style.setProperty('--field-hold', (hold / bottom * 100).toFixed(2) + '%');
+      field.style.setProperty('--field-hold', (holdEdge / bottom * 100).toFixed(2) + '%');
     }
 
     size();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
 
     if (window.ResizeObserver) {
-      /* The header and the intro too: neither resizes often, but when
-         either does everything below it moves without its own box
-         changing, and an observer on the last element alone would never
-         fire. */
+      /* The header and the hold element too: none of them resizes often,
+         but when an upper block does, everything below it moves without
+         its own box changing, and an observer on the last element alone
+         would never fire. */
       var ro = new ResizeObserver(size);
       ro.observe(last);
-      ro.observe(intro);
+      ro.observe(hold);
       if (header) ro.observe(header);
     }
     window.addEventListener('resize', size);
@@ -282,9 +313,9 @@
     return field;
   }
 
-  /* Two mounts: everything above the achievement rows, and contact. The
+  /* Two possible mounts a page can carry: the top field, and contact. The
      phase offset is an arbitrary constant, only large enough that the two
-     sweeps never land together. */
+     sweeps never land together where both exist. */
   var field = topField();
   if (field) scanner(field, 0);
 

@@ -4,14 +4,13 @@
    some combination of hover:scale-105, a shadow-lg lift, translateY(-2px),
    a background fade on an untouched token, and a gradient shine sweep. On
    GitHub, hover:scale-105 alone runs to millions of files. None of them are
-   here, and the two that would look worst on this page are the lift and the
-   glow: a drop shadow needs a light source, and on a #081119 ground there
-   isn't one, so it renders as grey mud rather than elevation.
+   here.
 
    The hover work is CSS. It is compositor-driven, it survives a busy main
    thread, and it still does something if this file never loads. JavaScript
    is only used where CSS genuinely cannot reach: particles emitted from the
-   exact pointer coordinate, and a label that reports what it just did.
+   exact pointer coordinate, a frame that has to match each element's own
+   measured shape, and a label that reports what it just did.
 
    Three effects, all drawn from the terminal the rest of the page is built
    around rather than from a component library:
@@ -67,7 +66,7 @@
         span.style.setProperty('--i', i);
         /* A collapsed space would break the tiling, so spaces get held
            open rather than rendered as an empty inline box. */
-        span.textContent = text[i] === ' ' ? ' ' : text[i];
+        span.textContent = text[i] === ' ' ? ' ' : text[i];
         frag.appendChild(span);
       }
 
@@ -77,34 +76,93 @@
   }
 
   /* Border trace. The frame is injected rather than written into the markup
-     so the buttons stay plain anchors and buttons in the HTML. */
+     so the buttons stay plain anchors and buttons in the HTML.
+
+     Built per element from its measured box and its computed border-radius.
+     The previous version stretched one sharp-cornered 100x40 rectangle over
+     everything, so on the 6px-radius buttons and the 20px-radius pill the
+     traced frame cut straight across the rounded corners: a hover outline
+     in the shape of a different element. Here the viewBox matches the
+     element's own pixels and each corner is a quarter arc at the element's
+     real radius, so the frame lands on the border it is tracing. The fit is
+     re-run when the webfont settles and on resize, because both move the
+     box. */
   function borderTrace() {
     if (reduced) return;
+
+    var ns = 'http://www.w3.org/2000/svg';
+    var frames = [];
+
+    /* One loop, the same route as before: out of bottom-left as an
+       underline, turn the corner at bottom-right, close the frame. Edges
+       are inset by half the stroke so the hairline lands on whole pixels;
+       corners are quarter arcs at radius r, and every turn on this route
+       bends the same way, so all four arcs share one sweep flag. */
+    function outline(w, h, r) {
+      if (r < 1) {
+        return 'M0,' + (h - 0.5) + ' H' + (w - 0.5) + ' V0.5 H0.5 V' + (h - 0.5);
+      }
+      var a = r - 0.5;
+      var arc = 'A' + a + ',' + a + ' 0 0 0 ';
+      return 'M' + r + ',' + (h - 0.5) +
+        ' H' + (w - r) + ' ' + arc + (w - 0.5) + ',' + (h - r) +
+        ' V' + r + ' ' + arc + (w - r) + ',0.5' +
+        ' H' + r + ' ' + arc + '0.5,' + r +
+        ' V' + (h - r) + ' ' + arc + r + ',' + (h - 0.5);
+    }
+
+    function fit(entry) {
+      var w = entry.el.offsetWidth;
+      var h = entry.el.offsetHeight;
+      if (!w || !h) return;
+
+      /* These elements all carry one uniform radius, so the top-left
+         corner speaks for the other three. Capped at half the box so a
+         pill (radius 20 on a 40px button) still closes cleanly. */
+      var r = parseFloat(getComputedStyle(entry.el).borderTopLeftRadius) || 0;
+      r = Math.min(r, w / 2, h / 2);
+
+      entry.svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      entry.path.setAttribute('d', outline(w, h, r));
+    }
 
     all('[data-trace]').forEach(function (el) {
       if (el.querySelector('.trace-frame')) return;
 
-      var ns = 'http://www.w3.org/2000/svg';
       var svg = document.createElementNS(ns, 'svg');
       svg.setAttribute('class', 'trace-frame');
-      svg.setAttribute('viewBox', '0 0 100 40');
+      /* Between a box change and the next fit the old viewBox stretches
+         rather than letterboxing, which keeps the frame on the border at
+         the cost of slightly eased corners for one debounce interval. */
       svg.setAttribute('preserveAspectRatio', 'none');
       svg.setAttribute('aria-hidden', 'true');
 
-      /* Starts at bottom-left and runs right, so the first stretch reads as
-         an underline before it turns the corner. */
       var path = document.createElementNS(ns, 'path');
-      path.setAttribute('d', 'M0,39.5 H99.5 V0.5 H0.5 V39.5');
-      /* non-scaling-stroke keeps the hairline a hairline: without it,
-         preserveAspectRatio="none" stretches the 1px stroke into a wedge
-         that is thick on the horizontals and thin on the verticals. */
+      /* non-scaling-stroke keeps the hairline a hairline while the box and
+         the viewBox are briefly out of step around a resize. */
       path.setAttribute('vector-effect', 'non-scaling-stroke');
       /* Normalises the path to a length of 1 so the dash offset is a plain
-         0 to 1 in CSS, with no need to measure the real length in JS. */
+         0 to 1 in CSS, with no need to measure the real length here. */
       path.setAttribute('pathLength', '1');
 
       svg.appendChild(path);
       el.appendChild(svg);
+
+      var entry = { el: el, svg: svg, path: path };
+      frames.push(entry);
+      fit(entry);
+    });
+
+    if (!frames.length) return;
+
+    function fitAll() { frames.forEach(fit); }
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(fitAll, 150);
     });
   }
 

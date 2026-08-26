@@ -1,57 +1,89 @@
-/* Anirud Iyengar. Blueprint ground, chalk line, instrument accents.
+/* Anirud Iyengar. Lavender paper, plum line work, violet and orchid accents.
    Desktop is the accent-heavy layout; it collapses to the mobile
    treatment at 860px.
 
-   The palette is drafting and instrumentation: a deep blueprint navy
-   rather than black, a cool chalk white for the line work, signal amber
-   for emphasis, and a cyan that reads as a circuit trace for links. It is
-   the vocabulary of the things Anirud actually builds, which is robotics,
-   circuits and board diagrams.
+   The palette is pastel with purple as the base, which is a direct request
+   rather than a house choice: soft lavender grounds, near-white panels, and
+   a deep plum ink for the line work. Purple stays the anchor: a violet for
+   emphasis and an orchid for links carry the page, and the persistent
+   wayfinding marks, the numbered kickers, the nav underline, focus and
+   selection, are violet everywhere. Around that anchor sit three more
+   measured accents, a sea teal, a deep rose and an indigo, plus purely
+   decorative pastels: the terminal's three window dots in rose, gold and
+   mint, and a mint channel in the ambient field. The supporting colours
+   take the rest: one achievement row each, one resume panel each, the
+   timeline's date labels, the quicklink arrows, and the hover rotations
+   on the nav, the interests, the footer links and the contact icons,
+   where colour is feedback rather than a landmark. The accents are
+   deliberately deeper than the grounds: pastel lives in the surfaces, and
+   text has to clear contrast, so the soft tints go on backgrounds, dots
+   and chips while anything that spells a word keeps enough weight to
+   read.
 
-   It is also a deliberate move away from where generated design converges.
-   Near-black with a single vermilion accent is one of the three documented
-   default looks, and cream plus terracotta plus a mono face has become the
-   2026 signature; the previous palette sat on both. Navy with amber sits on
-   neither, and amber against blue is complementary rather than analogous,
-   so emphasis separates from ground without needing more saturation.
+   Contrast on the lavender ground, measured with the WCAG formula rather
+   than assumed: ink 10.91:1, violet 7.25:1, orchid 7.11:1, teal 7.31:1,
+   rose 7.29:1, indigo 7.70:1. All six clear AAA for body text. On the
+   deeper band the accents measure 6.58:1, 6.46:1, 6.63:1, 6.62:1 and
+   6.99:1, which is AA for body text and AAA for large; the ink holds
+   9.91:1 there. The muted ink tiers
+   were measured too, because translucency that read fine on the dark
+   ground fell to 2.5:1 here: no word-bearing text sits below ink at .72,
+   which composites to 4.85:1 on the page ground and 4.60:1 on the band,
+   both clearing AA at any size. The only lighter ink is on the dashed
+   placeholder boxes, the form's placeholder examples, which duplicate
+   their visible labels, and the three terminal dots, which spell nothing.
+   Re-measure if any of these change.
 
-   Type is Archivo over IBM Plex Mono. Inter is the single most-cited tell
-   in AI-design critique and was the previous body face. Archivo is a
-   grotesque with tighter apertures and more spine, which holds up at the
-   size the drawn name is set. Plex Mono was designed to express the
-   relationship between people and machines, which is the direction Anirud
-   says he is heading, and it carries the terminal voice this page is built
-   around. */
+   Type is Archivo over IBM Plex Mono, unchanged. The faces were chosen
+   against documented AI-design defaults and nothing about a palette change
+   touches that reasoning.
+
+   The site is one scheme, light. color-scheme below keeps native form
+   controls and scrollbars from rendering dark against it. */
 
 :root {
+  color-scheme: light;
+
   /* Channels are declared on their own so every translucent use derives
      from one number instead of repeating the triplet. Retuning the palette
      is three edits rather than fifty. */
-  --ink-rgb: 219 228 234;
-  --amber-rgb: 224 160 60;
-  --trace-rgb: 82 182 196;
+  --ink-rgb: 61 47 87;
+  --violet-rgb: 91 65 147;
+  --orchid-rgb: 122 60 104;
+  --teal-rgb: 17 90 80;
+  --rose-rgb: 138 47 82;
+  --indigo-rgb: 53 69 154;
 
-  --bg: #081119;
-  --bg-deep: #060d14;
-  --panel: #0d1a24;
-  --panel-2: #0f1e29;
-  --card: #12222e;
-  --card-hover: #172a37;
-  --sunken: #142430;
+  --bg: #f6f2fb;
+  --bg-deep: #ede6f7;
+  --panel: #fbf9fe;
+  --panel-2: #f9f6fd;
+  --card: #ffffff;
+  --card-hover: #f7f2fc;
+  --sunken: #efe9f8;
 
   --ink: rgb(var(--ink-rgb));
-  --amber: rgb(var(--amber-rgb));
-  --trace: rgb(var(--trace-rgb));
+  --violet: rgb(var(--violet-rgb));
+  --orchid: rgb(var(--orchid-rgb));
+  --teal: rgb(var(--teal-rgb));
+  --rose: rgb(var(--rose-rgb));
+  --indigo: rgb(var(--indigo-rgb));
 
-  --t-70: rgb(var(--ink-rgb) / .74);
-  --t-60: rgb(var(--ink-rgb) / .62);
-  --t-50: rgb(var(--ink-rgb) / .5);
-  --t-40: rgb(var(--ink-rgb) / .4);
-  --t-30: rgb(var(--ink-rgb) / .3);
+  /* The quiet tiers stop at .72, which is the floor where 11px ink still
+     clears 4.5:1 on both grounds. The dark theme could run its hierarchy
+     from .3 to .74 because near-white on near-black starts from 15:1;
+     plum on lavender starts from 10.9:1 and has far less room to fade.
+     --t-30 is reserved for the dashed placeholder boxes, whose labels
+     name missing assets rather than carrying page content. */
+  --t-70: rgb(var(--ink-rgb) / .84);
+  --t-60: rgb(var(--ink-rgb) / .78);
+  --t-50: rgb(var(--ink-rgb) / .74);
+  --t-40: rgb(var(--ink-rgb) / .72);
+  --t-30: rgb(var(--ink-rgb) / .52);
 
-  --line: rgb(var(--ink-rgb) / .1);
-  --line-soft: rgb(var(--ink-rgb) / .08);
-  --line-hard: rgb(var(--ink-rgb) / .17);
+  --line: rgb(var(--ink-rgb) / .12);
+  --line-soft: rgb(var(--ink-rgb) / .09);
+  --line-hard: rgb(var(--ink-rgb) / .2);
 
   --sans: Archivo, system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -76,26 +108,28 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-a { color: var(--trace); }
+a { color: var(--orchid); }
 
 /* Full-bleed backgrounds, centred content. Sections that paint a
    background stay edge to edge; their inner blocks get capped instead. */
 .site-head,
 .intro,
 .work,
+.certs,
 .marquee-head,
 .marquee-rows,
 .now,
+.resume,
 .contact-grid,
 .site-foot {
   max-width: var(--maxw);
   margin-inline: auto;
 }
 
-::selection { background: rgb(var(--amber-rgb) / .3); color: var(--ink); }
+::selection { background: rgb(var(--violet-rgb) / .22); color: var(--ink); }
 
 :focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--violet);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -109,6 +143,7 @@ a { color: var(--trace); }
   padding: 10px 16px;
   border-radius: 6px;
   font: 400 13px/1 var(--mono);
+  border: 1px solid var(--line-hard);
   z-index: 50;
 }
 .skip:focus { left: 16px; }
@@ -118,14 +153,17 @@ a { color: var(--trace); }
 .kicker {
   font: 500 10px/1 var(--mono);
   letter-spacing: .16em;
-  color: rgb(var(--ink-rgb) / .42);
+  color: rgb(var(--ink-rgb) / .72);
   margin-bottom: 14px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.kicker-amber { color: var(--amber); }
-.kicker-trace { color: var(--trace); }
+.kicker-violet { color: var(--violet); }
+.kicker-orchid { color: var(--orchid); }
+.kicker-teal { color: var(--teal); }
+.kicker-rose { color: var(--rose); }
+.kicker-indigo { color: var(--indigo); }
 
 .bullet { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
@@ -144,7 +182,12 @@ h3 {
 .body-quiet.wide { max-width: 58ch; }
 .body-quiet.narrow { max-width: 40ch; }
 
-/* Header */
+/* Header
+
+   One header on every page. The wordmark sits left, the four page links
+   sit centred, and the socials plus the PDF button sit right. The nav
+   marks the current page with aria-current, which doubles as the styling
+   hook, so the markup carries the state rather than a class. */
 
 .site-head {
   display: grid;
@@ -156,6 +199,7 @@ h3 {
 .head-nav {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 26px;
 }
 
@@ -163,27 +207,45 @@ h3 {
   font: 400 13px/1 var(--sans);
   color: var(--t-60);
   text-decoration: none;
+  position: relative;
   transition: color .18s var(--ease);
 }
-.head-nav > a:hover { color: var(--trace); }
+/* Hover runs the accent set across the four links in order; the
+   aria-current underline below stays violet, because feedback may play
+   with colour and a landmark may not. */
+.head-nav > a:hover { color: var(--violet); }
+.head-nav > a:nth-child(2):hover { color: var(--teal); }
+.head-nav > a:nth-child(3):hover { color: var(--rose); }
+.head-nav > a:nth-child(4):hover { color: var(--orchid); }
+
+.head-nav > a[aria-current="page"] { color: var(--ink); }
+.head-nav > a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: var(--violet);
+}
 
 .wordmark {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: var(--ink) !important;
-  padding: 0 8px;
+  color: var(--ink);
+  text-decoration: none;
+  justify-self: start;
 }
 
 .monogram {
   width: 26px;
   height: 26px;
-  border: 1px solid var(--amber);
+  border: 1px solid var(--violet);
   border-radius: 6px;
   display: grid;
   place-items: center;
   font: 500 10px/1 var(--mono);
-  color: var(--amber);
+  color: var(--violet);
   letter-spacing: .04em;
 }
 
@@ -210,8 +272,8 @@ h3 {
 .head-social > a:hover { opacity: 1; transform: translateY(-1px); }
 
 .btn-resume {
-  color: var(--amber) !important;
-  border: 1px solid rgb(var(--amber-rgb) / .7);
+  color: var(--violet) !important;
+  border: 1px solid rgb(var(--violet-rgb) / .55);
   border-radius: 6px;
   font: 400 12.5px/1 var(--sans);
   padding: 7px 13px;
@@ -219,34 +281,31 @@ h3 {
   opacity: 1 !important;
   transition: background .18s var(--ease);
 }
-.btn-resume:hover { background: rgb(var(--amber-rgb) / .12); }
+.btn-resume:hover { background: rgb(var(--violet-rgb) / .1); }
 
 /* 01 Intro
    --------
-   The vertical rhythm here is tuned against one number: where the first
-   project card lands. The page exists to get the two shipped projects in
-   front of a recruiter, and at 1440x900 the card titles used to sit at
-   y=1094, which is 194px below the fold. Every measurement in this section
-   and the next was pulled in to close that gap.
-
-   Both columns matter, and the sidebar is the one that binds. The intro is
-   a grid, so its height is the taller of the two columns, and the about
-   panel ran 19px past the terminal column. Tightening the terminal alone
-   moved nothing at all. */
+   The vertical rhythm here was tuned on the single-page layout against
+   where the first project card landed. The projects live on their own page
+   now, but the tightness is kept: the terminal, the status bar and the
+   quick links all still fit a laptop viewport with the About column
+   binding the grid's height, and there is no reason to give that back. */
 
 .intro {
   display: grid;
   grid-template-columns: 1.12fr .88fr;
   gap: 56px;
-  padding: 26px var(--pad-x) 32px;
+  padding: 26px var(--pad-x) 44px;
 }
 
 .terminal {
-  border: 1px solid rgb(var(--ink-rgb) / .13);
+  border: 1px solid rgb(var(--ink-rgb) / .14);
   border-radius: 8px;
   background: var(--panel);
   overflow: hidden;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .55);
+  /* A soft violet shadow rather than a black one. The old ground had no
+     light source so a shadow read as mud; lavender paper has one. */
+  box-shadow: 0 18px 44px rgb(var(--violet-rgb) / .14);
 }
 
 .term-bar {
@@ -262,11 +321,19 @@ h3 {
   border-radius: 50%;
   background: rgb(var(--ink-rgb) / .22);
 }
-.dot-amber { background: var(--amber); }
+
+/* The traffic-light trio, in pastel: rose, gold and mint standing in for
+   the close, minimise and zoom of a real terminal window. Decorative and
+   7px wide, so these are the one place the palette is allowed to run
+   lighter than text ever may; the gold in particular exists only here,
+   because no gold deep enough to letter with still reads as gold. */
+.dot-rose { background: #e29aae; }
+.dot-gold { background: #e8c47e; }
+.dot-teal { background: #96cfc0; }
 
 .term-path {
   font: 400 11px/1 var(--mono);
-  color: rgb(var(--ink-rgb) / .42);
+  color: rgb(var(--ink-rgb) / .7);
   margin-left: 6px;
 }
 
@@ -278,13 +345,13 @@ h3 {
   min-height: 232px;
 }
 
-.prompt-arrow { color: var(--amber); }
-.prompt-tilde { color: var(--t-50); }
+.prompt-arrow { color: var(--violet); }
+.prompt-tilde { color: var(--teal); }
 
 .caret {
   display: inline-block;
   width: 8px; height: 15px;
-  background: var(--amber);
+  background: var(--violet);
   vertical-align: -2px;
   margin-left: 2px;
   animation: blink 1s step-end infinite;
@@ -308,7 +375,7 @@ h3 {
 
 .lede {
   font: 400 15px/1.45 var(--sans);
-  color: rgb(var(--ink-rgb) / .66);
+  color: rgb(var(--ink-rgb) / .78);
   margin-top: 12px;
   max-width: 42ch;
 }
@@ -319,13 +386,18 @@ h3 {
   border-radius: 5px;
   padding: 5px 9px;
   background: var(--sunken);
-  color: rgb(var(--ink-rgb) / .7);
+  color: rgb(var(--ink-rgb) / .74);
   font: 400 10.5px/1 var(--mono);
 }
-.tag-amber {
+.tag-violet {
   background: transparent;
-  border: 1px solid rgb(var(--amber-rgb) / .55);
-  color: var(--amber);
+  border: 1px solid rgb(var(--violet-rgb) / .5);
+  color: var(--violet);
+}
+.tag-teal {
+  background: transparent;
+  border: 1px solid rgb(var(--teal-rgb) / .45);
+  color: var(--teal);
 }
 
 .statusbar {
@@ -334,26 +406,26 @@ h3 {
   gap: 14px;
   margin-top: 12px;
   padding: 10px 16px;
-  border: 1px solid rgb(var(--ink-rgb) / .10);
+  border: 1px solid rgb(var(--ink-rgb) / .12);
   border-radius: 8px;
   background: var(--panel);
   font: 400 11.5px/1 var(--mono);
-  color: rgb(var(--ink-rgb) / .55);
+  color: rgb(var(--ink-rgb) / .74);
 }
 
-.status-live { display: flex; align-items: center; gap: 8px; color: var(--amber); }
+.status-live { display: flex; align-items: center; gap: 8px; color: var(--violet); }
 
 .pulse {
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: var(--amber);
+  background: var(--violet);
   animation: pulse 2.6s ease-in-out infinite;
 }
 
 @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
 
-.divider { width: 1px; height: 12px; background: rgb(var(--ink-rgb) / .14); }
-.status-end { margin-left: auto; color: var(--trace); }
+.divider { width: 1px; height: 12px; background: rgb(var(--ink-rgb) / .16); }
+.status-end { margin-left: auto; color: var(--orchid); }
 
 .quicklinks {
   display: flex;
@@ -370,31 +442,33 @@ h3 {
   border-bottom: 1px solid var(--line-soft);
   text-decoration: none;
   font: 400 12.5px/1 var(--mono);
-  color: rgb(var(--ink-rgb) / .68);
+  color: rgb(var(--ink-rgb) / .72);
   transition: padding .18s var(--ease), color .18s var(--ease);
 }
 .quicklinks a:hover { color: var(--ink); padding-left: 14px; }
 .quicklinks a:last-child { border-bottom: 0; }
-.arrow { color: var(--amber); }
-.ql-meta { margin-left: auto; color: var(--t-30); }
+.arrow { color: var(--violet); }
+/* One arrow per accent down the list, same rotation the interests use. */
+.quicklinks a:nth-child(2) .arrow { color: var(--teal); }
+.quicklinks a:nth-child(3) .arrow { color: var(--rose); }
+.ql-meta { margin-left: auto; color: var(--t-40); }
 
 .intro-side {
-  border-left: 1px solid rgb(var(--ink-rgb) / .10);
+  border-left: 1px solid rgb(var(--ink-rgb) / .12);
   padding-left: 34px;
 }
 
 /* Square crop. A 497x176 letterbox is the wrong shape for a face.
 
    160 rather than 220 because this column sets the intro's height, and
-   every pixel here pushes the project cards further below the fold. A
-   headshot still reads at this size; 60px of it was costing more than it
-   was worth. */
+   the tuned rhythm above depends on it. A headshot still reads at this
+   size; 60px of it was costing more than it was worth. */
 .portrait {
   width: 100%;
   max-width: 160px;
   aspect-ratio: 1 / 1;
   margin-bottom: 18px;
-  border: 1px dashed rgb(var(--ink-rgb) / .18);
+  border: 1px dashed rgb(var(--ink-rgb) / .24);
   border-radius: 8px;
   display: grid;
   place-items: center;
@@ -415,11 +489,11 @@ h3 {
 }
 .factlist > div:last-child { border-bottom: 0; }
 .factlist dt { color: var(--t-50); }
-.accent-trace { color: var(--trace); }
+.accent-orchid { color: var(--orchid); }
 
-/* 02 Work */
+/* 03 Work */
 
-.work { padding: 34px var(--pad-x) 64px; }
+.work { padding: 26px var(--pad-x) 64px; }
 .work h2 { margin-bottom: 22px; }
 
 .projects {
@@ -439,7 +513,7 @@ h3 {
   aspect-ratio: 16 / 9;
   max-height: 240px;
   margin-bottom: 16px;
-  border: 1px dashed rgb(var(--ink-rgb) / .16);
+  border: 1px dashed rgb(var(--ink-rgb) / .22);
   border-radius: 8px;
   display: grid;
   place-items: center;
@@ -448,8 +522,8 @@ h3 {
   color: var(--t-30);
 }
 
-/* First in the card now, so it carries a little more air beneath it than
-   it did when it sat under the screenshot. */
+/* First in the card, so it carries a little more air beneath it than
+   it would sitting under the screenshot. */
 .project-head {
   display: flex;
   align-items: baseline;
@@ -463,15 +537,15 @@ h3 {
 .live {
   font: 400 11.5px/1 var(--mono);
   text-decoration: none;
-  border-bottom: 1px solid rgb(var(--trace-rgb) / .35);
+  border-bottom: 1px solid rgb(var(--orchid-rgb) / .35);
   padding-bottom: 2px;
   transition: color .18s var(--ease), border-color .18s var(--ease);
 }
-.live:hover { color: var(--amber); border-color: rgb(var(--amber-rgb) / .6); }
+.live:hover { color: var(--violet); border-color: rgb(var(--violet-rgb) / .6); }
 
 .project p {
   font: 400 14px/1.65 var(--sans);
-  color: rgb(var(--ink-rgb) / .6);
+  color: rgb(var(--ink-rgb) / .78);
   margin-bottom: 10px;
   max-width: 46ch;
 }
@@ -489,10 +563,31 @@ h3 {
   padding: 5px 9px;
   border-radius: 5px;
   background: var(--sunken);
-  color: rgb(var(--ink-rgb) / .62);
+  color: rgb(var(--ink-rgb) / .78);
 }
 
-/* 03 Achievements */
+/* Certifications, on the experience page below the projects. The two
+   LinkedIn credentials carry issuer and date; the two lifesaving ones
+   are listed as the site has always stated them, name only. */
+
+.certs { padding: 0 var(--pad-x) 64px; }
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cert {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  padding: 16px 18px;
+}
+
+.cert h3 { font: 500 16px/1.3 var(--sans); }
+
+/* 02 Achievements */
 
 .marquee-section {
   padding: 52px 0 56px;
@@ -508,7 +603,7 @@ h3 {
   padding: 0 var(--pad-x) 26px;
 }
 
-.hint { font: 400 11px/1 var(--mono); color: rgb(var(--ink-rgb) / .38); }
+.hint { font: 400 11px/1 var(--mono); color: rgb(var(--ink-rgb) / .72); }
 
 .marquee-rows {
   display: flex;
@@ -562,18 +657,22 @@ h3 {
   border: 1px solid var(--line);
   transition: border-color .18s var(--ease), background .18s var(--ease);
 }
-.ach:hover { background: var(--card-hover); border-color: rgb(var(--ink-rgb) / .35); }
+.ach:hover { background: var(--card-hover); border-color: rgb(var(--ink-rgb) / .3); }
 
-.marquee-track[data-row="a"] .ach:hover { border-color: rgb(var(--amber-rgb) / .5); }
-.marquee-track[data-row="b"] .ach:hover { border-color: rgb(var(--trace-rgb) / .5); }
+.marquee-track[data-row="a"] .ach:hover { border-color: rgb(var(--violet-rgb) / .5); }
+.marquee-track[data-row="b"] .ach:hover { border-color: rgb(var(--orchid-rgb) / .5); }
+.marquee-track[data-row="c"] .ach:hover { border-color: rgb(var(--teal-rgb) / .5); }
 
+/* line-height 1.5 rather than 1: the full contest names wrap to a second
+   line inside a 268px card, and at line-height 1 the wrapped lines touch. */
 .ach-kicker {
-  font: 500 9.5px/1 var(--mono);
+  font: 500 9.5px/1.5 var(--mono);
   letter-spacing: .14em;
-  color: rgb(var(--ink-rgb) / .55);
+  color: rgb(var(--ink-rgb) / .72);
 }
-.ach-kicker.amber { color: var(--amber); }
-.ach-kicker.trace { color: var(--trace); }
+.ach-kicker.violet { color: var(--violet); }
+.ach-kicker.orchid { color: var(--orchid); }
+.ach-kicker.teal { color: var(--teal); }
 
 /* Two lines to a card, kicker and result. The third line these used to
    carry held the contest name and the hours, which is the context that
@@ -591,7 +690,7 @@ h3 {
   display: grid;
   grid-template-columns: 1fr .68fr;
   gap: 48px;
-  padding: 64px var(--pad-x);
+  padding: 40px var(--pad-x) 64px;
 }
 
 .now-block { margin-bottom: 38px; }
@@ -607,14 +706,14 @@ h3 {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line-soft);
   font: 400 14px/1.6 var(--sans);
-  color: rgb(var(--ink-rgb) / .8);
+  color: rgb(var(--ink-rgb) / .82);
 }
 .timeline > div:last-child { border-bottom: 0; padding-bottom: 0; }
 
-.when { font: 400 11.5px/1.6 var(--mono); color: var(--t-40); }
+.when { font: 400 11.5px/1.6 var(--mono); color: var(--indigo); }
 
 .panel {
-  border: 1px solid rgb(var(--ink-rgb) / .10);
+  border: 1px solid rgb(var(--ink-rgb) / .12);
   border-radius: 8px;
   padding: 18px;
   background: var(--panel-2);
@@ -626,16 +725,111 @@ h3 {
   padding: 11px 0;
   border-bottom: 1px solid var(--line-soft);
   font: 400 14px/1.4 var(--sans);
-  color: rgb(var(--ink-rgb) / .78);
+  color: rgb(var(--ink-rgb) / .8);
   transition: color .18s var(--ease);
 }
 .interests li:last-child { border-bottom: 0; }
-.interests li:hover { color: var(--amber); }
+/* Hover runs the accent set in rotation down the list, so mousing along
+   it plays the whole palette one row at a time. */
+.interests li:hover { color: var(--violet); }
+.interests li:nth-child(3n+2):hover { color: var(--teal); }
+.interests li:nth-child(3n):hover { color: var(--rose); }
+
+/* 05 Resume
+
+   The page form of the PDF. Same facts, same order a reader scans a
+   resume in: education, then the shipped work, then everything earned
+   before Waterloo. The side column carries the scannable lists. */
+
+.resume { padding: 26px var(--pad-x) 64px; }
+
+.resume-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: 34px;
+}
+
+.resume-head .body-quiet { margin-top: 12px; }
+
+.btn-download {
+  flex: none;
+  color: var(--violet);
+  border: 1px solid rgb(var(--violet-rgb) / .55);
+  border-radius: 6px;
+  font: 400 12.5px/1 var(--mono);
+  padding: 10px 16px;
+  text-decoration: none;
+  transition: background .18s var(--ease);
+}
+.btn-download:hover { background: rgb(var(--violet-rgb) / .1); }
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: 1fr .62fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.rs-block { margin-bottom: 36px; }
+.rs-block:last-child { margin-bottom: 0; }
+
+.rs-entry { padding: 16px 0; border-bottom: 1px solid var(--line-soft); }
+.rs-entry:first-of-type { padding-top: 4px; }
+.rs-entry:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.rs-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rs-line h3 { font: 500 18px/1.3 var(--sans); }
+
+.rs-when { font: 400 11.5px/1 var(--mono); color: var(--t-40); white-space: nowrap; }
+
+.rs-role { font: 400 12.5px/1.5 var(--mono); color: var(--orchid); margin-top: 3px; }
+
+.rs-entry p:not(.rs-role) {
+  font: 400 14px/1.65 var(--sans);
+  color: rgb(var(--ink-rgb) / .78);
+  margin-top: 8px;
+  max-width: 56ch;
+}
+
+.rs-entry .stack { margin-top: 12px; }
+
+.resume-side .panel { margin-bottom: 20px; }
+.resume-side .panel:last-child { margin-bottom: 0; }
+
+.rs-list { list-style: none; }
+
+.rs-list li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font: 400 13.5px/1.5 var(--sans);
+  color: rgb(var(--ink-rgb) / .8);
+}
+.rs-list li:last-child { border-bottom: 0; }
+
+.rs-list .rs-note {
+  display: block;
+  font: 400 11px/1.4 var(--mono);
+  color: var(--t-40);
+  margin-top: 2px;
+}
 
 /* 04 Contact */
 
+/* No bottom padding: the section ends on the drawn rule, and the footer
+   band below it carries the closing space so the two read as one block
+   while the footer element itself sits outside main. */
 .contact {
-  padding: 60px var(--pad-x) 44px;
+  padding: 48px var(--pad-x) 0;
   background: var(--bg-deep);
   border-top: 1px solid var(--line-soft);
 }
@@ -652,13 +846,13 @@ h3 {
 
 .email-big {
   font: 500 20px/1.3 var(--sans);
-  color: var(--trace);
+  color: var(--orchid);
   text-decoration: none;
-  border-bottom: 1px solid rgb(var(--trace-rgb) / .4);
+  border-bottom: 1px solid rgb(var(--orchid-rgb) / .4);
   padding-bottom: 3px;
   transition: color .18s var(--ease), border-color .18s var(--ease);
 }
-.email-big:hover { color: var(--amber); border-color: rgb(var(--amber-rgb) / .6); }
+.email-big:hover { color: var(--violet); border-color: rgb(var(--violet-rgb) / .6); }
 
 .contact-social { display: flex; gap: 10px; margin-top: 34px; flex-wrap: wrap; }
 
@@ -671,18 +865,21 @@ h3 {
   color: var(--ink);
   transition: border-color .18s var(--ease);
 }
-.contact-social > a:hover { border-color: var(--amber); }
+.contact-social > a:hover { border-color: var(--violet); }
+.contact-social > a:nth-child(2):hover { border-color: var(--teal); }
+.contact-social > a:nth-child(3):hover { border-color: var(--rose); }
+.contact-social > a:nth-child(4):hover { border-color: var(--orchid); }
 
 .contact-social .pill {
   width: auto;
   padding: 0 16px;
-  color: rgb(var(--ink-rgb) / .75);
+  color: rgb(var(--ink-rgb) / .78);
   font: 400 11.5px/1 var(--mono);
   text-decoration: none;
 }
 
 .contact-form {
-  border: 1px solid rgb(var(--ink-rgb) / .10);
+  border: 1px solid rgb(var(--ink-rgb) / .12);
   border-radius: 8px;
   padding: 22px;
   background: var(--panel-2);
@@ -703,8 +900,8 @@ h3 {
 .field input,
 .field textarea {
   width: 100%;
-  background: var(--sunken);
-  border: 1px solid rgb(var(--ink-rgb) / .14);
+  background: var(--card);
+  border: 1px solid rgb(var(--ink-rgb) / .16);
   border-radius: 6px;
   padding: 10px 12px;
   color: var(--ink);
@@ -712,33 +909,33 @@ h3 {
   transition: border-color .18s var(--ease);
 }
 .field input:focus,
-.field textarea:focus { border-color: rgb(var(--amber-rgb) / .6); outline: none; }
+.field textarea:focus { border-color: rgb(var(--violet-rgb) / .6); outline: none; }
 .field textarea { resize: vertical; }
 
-.field ::placeholder { color: rgb(var(--ink-rgb) / .28); }
+.field ::placeholder { color: rgb(var(--ink-rgb) / .52); }
 
 .contact-form button {
   width: 100%;
   margin-top: 16px;
   padding: 11px;
   background: transparent;
-  color: var(--amber);
-  border: 1px solid rgb(var(--amber-rgb) / .65);
+  color: var(--violet);
+  border: 1px solid rgb(var(--violet-rgb) / .6);
   border-radius: 6px;
   font: 500 13px/1 var(--sans);
   cursor: pointer;
   transition: background .18s var(--ease);
 }
-.contact-form button:hover { background: rgb(var(--amber-rgb) / .12); }
+.contact-form button:hover { background: rgb(var(--violet-rgb) / .1); }
 
 .form-note {
   font: 400 11px/1.5 var(--mono);
-  color: rgb(var(--ink-rgb) / .35);
+  color: rgb(var(--ink-rgb) / .72);
   margin-top: 12px;
 }
 
-/* Replaces the footer's border-top. Same hairline, except motion.js draws
-   it from the scroll position on the way down. */
+/* Replaces the footer's border-top on the contact page. Same hairline,
+   except motion.js draws it from the scroll position on the way down. */
 .contact-rule {
   display: block;
   width: 100%;
@@ -749,44 +946,90 @@ h3 {
 }
 
 .contact-rule line {
-  stroke: rgb(var(--ink-rgb) / .22);
+  stroke: rgb(var(--ink-rgb) / .26);
   stroke-width: 1;
 }
 
 .site-foot {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 16px;
   padding-top: 20px;
   font: 400 11px/1 var(--mono);
-  color: rgb(var(--ink-rgb) / .35);
+  color: rgb(var(--ink-rgb) / .72);
+}
+
+/* Email, GitHub and LinkedIn, on every footer. The header carries the
+   same three as icons, but the mobile header hides them to make room for
+   the nav and the PDF button, and on the single-page site the contact
+   section always restored them further down. Contact now lives only on
+   the future page, so without these a phone reading the projects or
+   resume page had no route to the GitHub profile at all. */
+.foot-links {
+  display: flex;
+  gap: 18px;
+}
+
+.foot-links a {
+  color: rgb(var(--ink-rgb) / .72);
+  text-decoration: none;
+  transition: color .18s var(--ease);
+}
+.foot-links a:hover { color: var(--violet); }
+.foot-links a:nth-child(2):hover { color: var(--teal); }
+.foot-links a:nth-child(3):hover { color: var(--rose); }
+
+/* Pages without the contact section end on this instead: a full-bleed
+   hairline with the capped footer inside it, so the seam runs edge to
+   edge the way every other section boundary does. */
+.page-foot {
+  border-top: 1px solid var(--line-soft);
+  padding: 4px var(--pad-x) 40px;
+  margin-top: 24px;
+}
+
+/* The about page ends on the achievement band, which draws its own
+   bottom border; a second hairline 24px below it read as a mistake, so
+   the footer there leans on the band's seam instead of adding one. */
+.page-foot.flush {
+  border-top: 0;
+  margin-top: 0;
+}
+
+/* The future page's footer. It sits after main so it maps to the
+   contentinfo landmark like every other page's footer, but it has to
+   keep looking like the close of the contact section above it: same
+   band ground, no hairline of its own, because the drawn contact rule
+   is the divider. */
+.page-foot.contact-foot {
+  background: var(--bg-deep);
+  border-top: 0;
+  margin-top: 0;
+  padding: 0 var(--pad-x) 44px;
 }
 
 /* Ambient field
    -------------
-   One effect, two mounts, placed by role rather than painted behind
-   everything. The first runs unbroken from the top of the document to the
-   bottom of the work section, so the header, the intro and the two project
-   cards sit on one continuous piece of it. The achievement rows and the now
-   block carry dense reading and stay on clean ground. Contact closes on the
-   faintest pass of it.
+   One effect, mounted where a page has a hero to carry it. On the about
+   page it runs from the top of the document to the bottom of the intro,
+   stopping on the achievement band's seam; on the experience page it runs to
+   the bottom of the work section and stops on the footer's seam. The future
+   page keeps its reading ground clean and closes on the faint contact
+   mount, and the resume page carries none at all, because a resume is the
+   densest reading on the site.
 
    Every field is edge to edge. That is why the top one is a document-level
-   layer rather than a canvas inside .work: .work is capped at --maxw and
-   centred, so a canvas hosted there stopped 80px short of both edges on a
-   wide screen while the header above it ran full bleed. .contact and
-   .marquee-section are already full bleed and cap their inner blocks
-   instead, which is the pattern at the top of this file.
+   layer rather than a canvas inside a capped section: .work is capped at
+   --maxw and centred, so a canvas hosted there stopped 80px short of both
+   edges on a wide screen while the header above it ran full bleed.
 
    There is deliberately no vignette. One used to be declared on ::before,
    and it never painted: ::before, the canvas and ::after all sit at
    z-index 0, so they paint in tree order, and ::before comes before the
-   canvas. It was fading to each host's own ground colour underneath an
-   almost-transparent canvas, so it did nothing at all. Raising it above the
-   canvas was tried and rejected: at its stops, transparent to ground by
-   35%, it erases most of the hero field, and those stops had never been
-   tuned against a layer that actually rendered. ::after is above the canvas
-   for the same tree-order reason, which is why the scanline does work.
+   canvas. Raising it above the canvas was tried and rejected. ::after is
+   above the canvas for the same tree-order reason, which is why the
+   scanline does work.
 
    Canvases are inserted as the first child of their host by backgrounds.js.
    The host gets position:relative and lifts its own content above the
@@ -797,22 +1040,20 @@ h3 {
 .has-field > *:not(canvas) { position: relative; z-index: 1; }
 
 /* The top field starts at the very top of the page rather than under the
-   nav, and runs to the bottom of the work section. No single element wraps
-   that span: the header is a sibling of main rather than a child. So it is
-   its own layer, pinned to the document and sized in backgrounds.js.
+   nav. No single element wraps the header and the first section, because
+   the header is a sibling of main, so it is its own layer, pinned to the
+   document and sized in backgrounds.js.
 
-   z-index -1 puts it under ordinary page content without every header,
-   intro and work child having to declare a stacking position of its own.
+   z-index -1 puts it under ordinary page content without every header
+   and section child having to declare a stacking position of its own.
    It still paints above the body background, which is the root canvas and
    always goes down first.
 
    The mask is what lets one canvas read as two intensities. It holds full
-   strength down to --field-hold, the intro's bottom edge as a percentage of
-   the layer, then eases to 55% of it over the next fifth of the height. The
-   work section therefore sits at about .28 of the original, which is where
-   it was tuned when it had a canvas of its own, and the contour lines still
-   carry through the seam unbroken instead of restarting at it.
-   --field-hold is set from the measured layout in backgrounds.js. */
+   strength down to --field-hold, then eases to 55% of it over the next
+   fifth of the height. --field-hold is set from the measured layout in
+   backgrounds.js: the intro's bottom edge where an intro exists, and the
+   header's where one does not. */
 .hero-bg {
   position: absolute;
   top: 0;
@@ -841,7 +1082,9 @@ h3 {
 }
 
 /* Finishing pass done in CSS rather than canvas: free, pixel exact, and it
-   costs the animation loop nothing. */
+   costs the animation loop nothing. Far fainter than it was on the dark
+   ground: a dark scanline that read as texture there reads as dirt on
+   lavender paper. */
 .has-field::after,
 .hero-bg::after {
   content: '';
@@ -849,13 +1092,12 @@ h3 {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  /* CRT scanline at roughly the original's pitch. */
   background: repeating-linear-gradient(to bottom,
-    rgba(0, 0, 0, .16) 0 1px, transparent 1px 3.7px);
+    rgb(var(--ink-rgb) / .04) 0 1px, transparent 1px 3.7px);
 }
 
-/* The top field states the effect and the mask above quiets it over the
-   work section; contact closes on the faintest pass of it. */
+/* The top field states the effect and the mask above quiets it below the
+   hold; contact closes on the faintest pass of it. */
 .hero-bg { --field-strength: .5; }
 .contact { --field-strength: .18; }
 
@@ -892,7 +1134,7 @@ h3 {
 
 .sn-stroke {
   fill: none;
-  stroke: var(--amber);
+  stroke: var(--violet);
   stroke-width: 1;
 }
 
@@ -934,7 +1176,20 @@ h3 {
   color: transparent;
   font-size: 44px;
   letter-spacing: -.025em;
+  /* Not selectable. The DOM string is transparent behind the canvas, and
+     ::selection sets a text colour, so a drag across the heading used to
+     paint the hidden Archivo glyphs over the particle rendering: a second
+     copy of the words, apparently in another face, visible only while
+     highlighted. There is nothing meaningful to select here; the canvas
+     is the presentation and the string stays readable to a screen reader
+     and a crawler, neither of which selection affects. */
+  -webkit-user-select: none;
+  user-select: none;
 }
+
+/* Backstop for the same bug: even if something re-enables selection, the
+   hidden string must not take a visible colour from the global rule. */
+.is-particled::selection { background: transparent; color: transparent; }
 
 .particle-text {
   position: absolute;
@@ -983,7 +1238,7 @@ h3 {
 @keyframes caret-pass {
   0%        { background-color: transparent; color: inherit; }
   /* Snaps on rather than fading. A caret does not fade in. */
-  1%, 20%   { background-color: var(--amber); color: var(--bg); }
+  1%, 20%   { background-color: var(--violet); color: var(--bg); }
   55%, 100% { background-color: transparent; color: inherit; }
 }
 
@@ -994,7 +1249,13 @@ button:hover .swept-char {
 }
 
 /* Border trace. Grows out of bottom-left as an underline, turns the corner,
-   closes the frame. pathLength=1 on the path makes the offset a plain 0 to 1. */
+   closes the frame. pathLength=1 on the path makes the offset a plain 0 to 1.
+
+   The path is built per element in interactions.js from the measured box
+   and the computed border-radius, so the frame follows a rounded corner
+   instead of cutting across it. The old version stretched one sharp
+   100x40 rectangle over everything, which drew square corners on round
+   buttons. */
 [data-trace] { position: relative; }
 
 .trace-frame {
@@ -1008,7 +1269,7 @@ button:hover .swept-char {
 
 .trace-frame path {
   fill: none;
-  stroke: var(--amber);
+  stroke: var(--violet);
   stroke-width: 1;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -1048,7 +1309,7 @@ button:hover .swept-char {
 
 .plot-mark path {
   fill: none;
-  stroke: var(--amber);
+  stroke: var(--violet);
   stroke-width: 1;
 }
 
@@ -1073,11 +1334,11 @@ button:hover .swept-char {
   background:
     linear-gradient(to bottom,
       transparent 0%,
-      rgb(var(--trace-rgb) / .13) 82%,
+      rgb(var(--orchid-rgb) / .1) 82%,
       transparent 82%),
     linear-gradient(to bottom,
       transparent calc(100% - 1px),
-      var(--amber) calc(100% - 1px));
+      var(--violet) calc(100% - 1px));
 }
 
 /* Glyph burst particles, positioned from the pointer in interactions.js. */
@@ -1086,7 +1347,7 @@ button:hover .swept-char {
   pointer-events: none;
   opacity: 0;
   font: 400 11px/1 var(--mono);
-  color: var(--amber);
+  color: var(--violet);
   will-change: transform, opacity;
 }
 
@@ -1095,16 +1356,25 @@ button:hover .swept-char {
 @media (max-width: 860px) {
   :root { --pad-x: 20px; }
 
+  /* The nav has to survive here now that it is the only way between
+     pages: on the single-page site these links were anchors and could
+     hide behind scrolling, but a hidden link to the experience page is an
+     experience page nobody visits. Wordmark and PDF button share the top
+     row; the four page links get a row of their own beneath it. */
   .site-head {
     grid-template-columns: auto auto;
     justify-content: space-between;
+    row-gap: 12px;
     padding: 14px 20px;
   }
-  .head-spacer { display: none; }
 
-  .head-nav { order: -1; gap: 0; }
-  .head-nav > a:not(.wordmark) { display: none; }
-  .wordmark { padding: 0; }
+  .head-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
   .monogram { width: 24px; height: 24px; font-size: 9px; }
   .wordmark > span:last-child { font-size: 14px; }
 
@@ -1114,7 +1384,7 @@ button:hover .swept-char {
   .intro {
     grid-template-columns: 1fr;
     gap: 30px;
-    padding: 26px 20px 30px;
+    padding: 20px 20px 34px;
   }
 
   .term-body { padding: 16px; font-size: 12px; min-height: 200px; }
@@ -1134,9 +1404,12 @@ button:hover .swept-char {
   .is-particled { font-size: 30px; }
   h3 { font-size: 20px; }
 
-  .work { padding: 30px 20px; }
+  .work { padding: 20px 20px 34px; }
   .projects { grid-template-columns: 1fr; gap: 28px; }
   .project p { max-width: none; }
+
+  .certs { padding: 0 20px 34px; }
+  .cert-grid { grid-template-columns: 1fr; }
 
   .marquee-head { padding: 0 20px 18px; flex-direction: column; align-items: flex-start; gap: 6px; }
   /* Nothing to hover on a touch screen. */
@@ -1148,10 +1421,16 @@ button:hover .swept-char {
   .ach { width: 220px; padding: 14px; }
   .ach-title { font-size: 14px; }
 
-  .now { grid-template-columns: 1fr; gap: 32px; padding: 34px 20px; }
+  .now { grid-template-columns: 1fr; gap: 32px; padding: 24px 20px 40px; }
   .timeline > div { grid-template-columns: 1fr; gap: 4px; }
 
-  .contact { padding: 30px 20px 34px; }
+  .resume { padding: 20px 20px 34px; }
+  .resume-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .resume-grid { grid-template-columns: 1fr; gap: 36px; }
+  .rs-line { flex-direction: column; gap: 2px; }
+
+  .contact { padding: 30px 20px 0; }
+  .page-foot.contact-foot { padding-bottom: 34px; }
   .contact-grid { grid-template-columns: 1fr; gap: 34px; }
   .contact-form { padding: 0; border: 0; background: transparent; }
   .field-row { grid-template-columns: 1fr; gap: 0; }
@@ -1162,6 +1441,7 @@ button:hover .swept-char {
   .contact-social .pill { width: auto; }
 
   .site-foot { flex-direction: column; gap: 8px; margin-top: 34px; }
+  .page-foot .site-foot { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

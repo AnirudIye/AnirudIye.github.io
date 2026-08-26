@@ -9,31 +9,30 @@
 <meta property="og:title" content="Anirud Iyengar">
 <meta property="og:description" content="Computer Science at Waterloo, beginning September 2026. Two shipped projects and four years of competitive robotics.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#081119">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23081119'/><text x='16' y='22' font-family='monospace' font-size='14' font-weight='500' fill='%23e0a03c' text-anchor='middle'>AI</text></svg>">
+<meta name="theme-color" content="#f6f2fb">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%235b4193'/><text x='16' y='22' font-family='monospace' font-size='14' font-weight='500' fill='%23f6f2fb' text-anchor='middle'>AI</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<!-- ?v= is bumped whenever styles.css or script.js changes. GitHub Pages
+<!-- ?v= is bumped whenever styles.css or a JS file changes. GitHub Pages
      serves assets with a 10 minute cache and returning visitors otherwise
      sit on a stale stylesheet against fresh markup. -->
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 
-<a class="skip" href="#work">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
-  <div class="head-spacer"></div>
+  <a class="wordmark" href="index.html">
+    <span class="monogram" aria-hidden="true">AI</span>
+    <span>anirud.dev</span>
+  </a>
   <nav class="head-nav" aria-label="Primary">
-    <a href="#work">work</a>
-    <a href="#achievements">achievements</a>
-    <a class="wordmark" href="#top">
-      <span class="monogram" aria-hidden="true">AI</span>
-      <span>anirud.dev</span>
-    </a>
-    <a href="#now">now</a>
-    <a href="#contact">contact</a>
+    <a href="index.html" aria-current="page">about</a>
+    <a href="experience.html">experience</a>
+    <a href="future.html">future</a>
+    <a href="resume.html">resume</a>
   </nav>
   <div class="head-social">
     <a href="mailto:iyengar.anirud@gmail.com" aria-label="Email">
@@ -45,20 +44,21 @@
     <a href="https://www.linkedin.com/in/anirud-iyengar-93b0ba3b5/" target="_blank" rel="noopener" aria-label="LinkedIn">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5v6"/><path d="M7.5 7.6v.1"/><path d="M11.5 16.5v-6"/><path d="M11.5 13c0-1.4 1-2.5 2.4-2.5s2.6 1 2.6 2.6v3.4"/></svg>
     </a>
-    <a class="btn-resume" href="resume.pdf" data-needs-url="resume" data-trace>Résumé <span aria-hidden="true">&#8599;</span></a>
+    <a class="btn-resume" href="resume.pdf" data-needs-url="resume" data-trace>résumé.pdf <span aria-hidden="true">&#8599;</span></a>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-<!-- 01 / INTRO -->
-<section class="intro">
+<!-- 01 / INTRO. data-field-until pins the ambient field's bottom edge to
+     this section, so it stops exactly on the achievement band's seam. -->
+<section class="intro" data-field-until>
   <div class="intro-main">
-    <p class="kicker kicker-amber">01 / INTRO</p>
+    <p class="kicker kicker-violet">01 / INTRO</p>
 
     <div class="terminal">
       <div class="term-bar">
-        <span class="dot dot-amber"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot dot-rose"></span><span class="dot dot-gold"></span><span class="dot dot-teal"></span>
         <span class="term-path">zsh &middot; ~/anirud</span>
       </div>
       <div class="term-body">
@@ -71,8 +71,8 @@
           <h1>Anirud Iyengar</h1>
           <p class="lede">Computer Science at the University of Waterloo, beginning September 2026. I build and ship <span data-rotate='["web applications","real-time interfaces","AI-backed tools"]'>web applications</span>.</p>
           <div class="tags">
-            <span class="tag tag-amber">open to Summer 2027 co-op</span>
-            <span class="tag">Waterloo, ON</span>
+            <span class="tag tag-violet">open to Summer 2027 co-op</span>
+            <span class="tag tag-teal">Waterloo, ON</span>
           </div>
         </div>
       </div>
@@ -88,9 +88,9 @@
     </div>
 
     <div class="quicklinks">
+      <a href="experience.html"><span class="arrow">&rarr;</span><span data-sweep>view shipped projects</span><span class="ql-meta">2 live</span></a>
       <a href="resume.pdf" data-needs-url="resume"><span class="arrow">&rarr;</span><span data-sweep>open résumé.pdf</span><span class="ql-meta">1 page</span></a>
-      <a href="https://github.com/AnirudIye" target="_blank" rel="noopener"><span class="arrow">&rarr;</span><span data-sweep>clone github.com/AnirudIye</span><span class="ql-meta">2 shipped</span></a>
-      <a href="mailto:iyengar.anirud@gmail.com"><span class="arrow">&rarr;</span><span data-sweep>mail iyengar.anirud@gmail.com</span><span class="ql-meta">reply within a day</span></a>
+      <a href="mailto:iyengar.anirud@gmail.com"><span class="arrow">&rarr;</span><span data-sweep>mail iyengar.anirud@gmail.com</span><span class="ql-meta">reply in a day or two</span></a>
     </div>
   </div>
 
@@ -104,54 +104,16 @@
     <dl class="factlist">
       <div><dt>Program</dt><dd>CS, Waterloo</dd></div>
       <div><dt>Term</dt><dd>1A &middot; Fall 2026</dd></div>
-      <div><dt>Stack</dt><dd class="accent-trace">TypeScript &middot; Python &middot; React</dd></div>
+      <div><dt>Stack</dt><dd class="accent-orchid">TypeScript &middot; Python &middot; React</dd></div>
     </dl>
   </aside>
 </section>
 
-<!-- 02 / WORK -->
-<section class="work" id="work">
-  <p class="kicker kicker-amber">02 / WORK</p>
-  <h2 data-plot>Shipped projects</h2>
-
-  <div class="projects">
-    <!-- Name before screenshot, in both cards. The screenshot is 240px tall,
-         so leading with it pushed the project name that far down and put both
-         titles below the fold. It also meant the first thing in the card was
-         an unlabelled box. The name now captions the picture underneath it. -->
-    <article class="project">
-      <div class="project-head">
-        <h3>FootyBoard</h3>
-        <a class="live" href="https://www.footyboard.me" target="_blank" rel="noopener">live <span aria-hidden="true">&#8599;</span></a>
-      </div>
-      <div class="shot" data-needs-url="shot-footyboard"><span>FootyBoard screenshot</span></div>
-      <p>A collaborative tactics board for soccer. Two people open the same link and work on one pitch, with cursors and token positions synchronised in real time.</p>
-      <p>An assistant docked on the canvas reads the board state and edits it from plain language. Typing "set the away team in a mid-block 4-4-2" repositions the players.</p>
-      <ul class="stack">
-        <li>React 19</li><li>TypeScript</li><li>Konva</li><li>Postgres</li><li>Vite</li>
-      </ul>
-    </article>
-
-    <article class="project">
-      <div class="project-head">
-        <h3>BetterDresser</h3>
-        <a class="live" href="https://betterdresser.vercel.app" target="_blank" rel="noopener">live <span aria-hidden="true">&#8599;</span></a>
-      </div>
-      <div class="shot" data-needs-url="shot-betterdresser"><span>BetterDresser screenshot</span></div>
-      <p>A wardrobe application that catalogues clothing from photographs, then recommends outfits against the forecast, the day's calendar entries, and any dress code attached to them. A camera try-on renders a garment on the wearer before purchase.</p>
-      <p>Every external service is optional. With no API keys configured the application still runs on deterministic fallbacks rather than failing, which is the part of it I am most pleased with.</p>
-      <ul class="stack">
-        <li>FastAPI</li><li>React</li><li>SQLAlchemy</li><li>Stripe</li><li>Claude vision</li>
-      </ul>
-    </article>
-  </div>
-</section>
-
-<!-- 03 / ACHIEVEMENTS -->
+<!-- 02 / SCHOOL -->
 <section class="marquee-section" id="achievements">
   <div class="marquee-head">
     <div>
-      <p class="kicker kicker-amber">03 / SCHOOL</p>
+      <p class="kicker kicker-teal">02 / SCHOOL</p>
       <h2 data-particles>Before Waterloo</h2>
     </div>
     <span class="hint">hover to pause</span>
@@ -159,118 +121,49 @@
 
   <div class="marquee-rows">
     <div class="marquee" data-speed="58"><div class="marquee-track" data-row="a">
-      <div class="ach"><p class="ach-kicker amber">SKILLS ONTARIO</p><p class="ach-title">Eighth in the province, 2024 and 2025</p></div>
-      <div class="ach"><p class="ach-kicker amber">CANADIAN SENIOR MATH</p><p class="ach-title">42 / 60 with distinction, 2025</p></div>
-      <div class="ach"><p class="ach-kicker amber">OAPT PHYSICS CONTEST</p><p class="ach-title">92nd percentile province-wide, 2025</p></div>
-      <div class="ach"><p class="ach-kicker amber">AVOGADRO EXAM</p><p class="ach-title">Distinction and top five in the school, 2025</p></div>
-      <div class="ach"><p class="ach-kicker amber">EUCLID, FERMAT, CAYLEY</p><p class="ach-title">Distinction in every contest written</p></div>
+      <div class="ach"><p class="ach-kicker violet">SKILLS ONTARIO COMPETITION</p><p class="ach-title">Robotics, eighth in the province, 2024 and 2025</p></div>
+      <div class="ach"><p class="ach-kicker violet">CANADIAN SENIOR MATHEMATICS CONTEST</p><p class="ach-title">Distinction, 2024 and 2025</p></div>
+      <div class="ach"><p class="ach-kicker violet">OAPT GRADE 11 PHYSICS CONTEST</p><p class="ach-title">Distinction, 2025</p></div>
+      <div class="ach"><p class="ach-kicker violet">AVOGADRO EXAM</p><p class="ach-title">Distinction and first in the school, 2025</p></div>
+      <div class="ach"><p class="ach-kicker violet">EUCLID, FERMAT AND CAYLEY CONTESTS</p><p class="ach-title">Distinction in every contest written</p></div>
     </div></div>
 
     <div class="marquee" data-speed="72"><div class="marquee-track" data-row="b">
-      <div class="ach"><p class="ach-kicker trace">ROBOTICS CLUB</p><p class="ach-title">Club executive, two seasons, 350+ hours</p></div>
-      <div class="ach"><p class="ach-kicker trace">TUTORING</p><p class="ach-title">300+ hours tutoring, private and Marilake</p></div>
-      <div class="ach"><p class="ach-kicker trace">SCHOOL MATH TEAM</p><p class="ach-title">Won PTMC and Bethune, 2024 and 2025</p></div>
-      <div class="ach"><p class="ach-kicker trace">UNITY</p><p class="ach-title">Game builds shipped on my own time, 100+ hours</p></div>
-      <div class="ach"><p class="ach-kicker trace">ELECTRONICS</p><p class="ach-title">Arduino circuit design and build, 50+ hours</p></div>
+      <div class="ach"><p class="ach-kicker orchid">ROBOTICS CLUB</p><p class="ach-title">Club executive, two years</p></div>
+      <div class="ach"><p class="ach-kicker orchid">TUTORING</p><p class="ach-title">Mathematics and science, private and Marilake</p></div>
+      <div class="ach"><p class="ach-kicker orchid">SCHOOL MATH TEAM</p><p class="ach-title">Won multiple Waterloo math contests across 2025 and 2026</p></div>
+      <div class="ach"><p class="ach-kicker orchid">UNITY</p><p class="ach-title">Game builds shipped on my own time</p></div>
+      <div class="ach"><p class="ach-kicker orchid">ELECTRONICS</p><p class="ach-title">Arduino builds, circuit design and assembly</p></div>
     </div></div>
 
     <div class="marquee" data-speed="64"><div class="marquee-track" data-row="c">
-      <div class="ach"><p class="ach-kicker">YOUTUBE</p><p class="ach-title">10+ hours of educational content published</p></div>
-      <div class="ach"><p class="ach-kicker">CERTIFICATIONS</p><p class="ach-title">Standard First Aid and National Lifeguard</p></div>
-      <div class="ach"><p class="ach-kicker">PIANO</p><p class="ach-title">Royal Conservatory Level 5, 200+ hours</p></div>
-      <div class="ach"><p class="ach-kicker">SOCCER</p><p class="ach-title">200+ hours, and the reason FootyBoard exists</p></div>
+      <div class="ach"><p class="ach-kicker teal">YOUTUBE</p><p class="ach-title">10+ hours of educational content published</p></div>
+      <div class="ach"><p class="ach-kicker teal">CERTIFICATIONS</p><p class="ach-title">Standard First Aid and National Lifeguard</p></div>
+      <div class="ach"><p class="ach-kicker teal">PIANO</p><p class="ach-title">Royal Conservatory of Music, Level 5</p></div>
+      <div class="ach"><p class="ach-kicker teal">SOCCER</p><p class="ach-title">Played competitively and recreationally, and the reason FootyBoard exists</p></div>
     </div></div>
   </div>
-</section>
-
-<!-- NOW / FUTURE -->
-<section class="now" id="now">
-  <div class="now-main">
-    <div class="now-block">
-      <p class="kicker kicker-amber"><span class="bullet"></span>NOW</p>
-      <h3>What I am working on</h3>
-      <div class="timeline">
-        <div><span class="when">Fall 2026</span><span>Beginning 1A at the University of Waterloo.</span></div>
-        <div><span class="when">Alongside</span><span>Maintaining FootyBoard and extending its frame-based animation tool.</span></div>
-        <div><span class="when">Looking for</span><span>A Summer 2027 co-op in software engineering or embedded systems. <a href="#contact">Get in touch &darr;</a></span></div>
-      </div>
-    </div>
-
-    <div class="now-block">
-      <p class="kicker kicker-trace"><span class="bullet"></span>FUTURE</p>
-      <h3>Where this is going</h3>
-      <p class="body-quiet wide">Depth at the lower levels of the stack. My work so far is mostly TypeScript and Python, and I want the systems side to match it. Longer term I am aiming at the boundary between software and hardware, which is where four years of robotics pointed me.</p>
-    </div>
-  </div>
-
-  <aside class="now-side">
-    <div class="panel">
-      <p class="kicker">INTERESTS</p>
-      <ul class="interests">
-        <li>Website frontend design</li>
-        <li>Soccer</li>
-        <li>Game development</li>
-        <li>Embedded systems</li>
-        <li>Chess</li>
-        <li>Running</li>
-        <li>Travel</li>
-      </ul>
-    </div>
-  </aside>
-</section>
-
-<!-- 04 / CONTACT -->
-<section class="contact has-field" id="contact">
-  <div class="contact-grid">
-    <div>
-      <p class="kicker kicker-amber">04 / CONTACT</p>
-      <h2>Get in touch</h2>
-      <p class="body-quiet narrow">Open to co-op enquiries, project collaboration, and bug reports on anything I have built. I reply within a day or two.</p>
-      <a class="email-big" href="mailto:iyengar.anirud@gmail.com">iyengar.anirud@gmail.com</a>
-      <div class="contact-social">
-        <a href="mailto:iyengar.anirud@gmail.com" aria-label="Email">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
-        </a>
-        <a href="https://github.com/AnirudIye" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="5.5" r="2.2"/><circle cx="6.5" cy="18.5" r="2.2"/><circle cx="17.5" cy="9" r="2.2"/><path d="M6.5 7.7v8.6"/><path d="M17.5 11.2v1.1c0 2-1.6 3.6-3.6 3.6H8.7"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/anirud-iyengar-93b0ba3b5/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5v6"/><path d="M7.5 7.6v.1"/><path d="M11.5 16.5v-6"/><path d="M11.5 13c0-1.4 1-2.5 2.4-2.5s2.6 1 2.6 2.6v3.4"/></svg>
-        </a>
-        <a class="pill" href="resume.pdf" data-needs-url="resume" data-trace>résumé.pdf</a>
-      </div>
-    </div>
-
-    <form class="contact-form" id="contact-form">
-      <div class="field-row">
-        <label class="field"><span>Name</span><input type="text" name="name" placeholder="Your name" required></label>
-        <label class="field"><span>Email</span><input type="email" name="email" placeholder="you@company.com" required></label>
-      </div>
-      <label class="field"><span>Message</span><textarea name="message" rows="4" placeholder="What are you working on?" required></textarea></label>
-      <button type="submit" data-trace data-burst>Send message</button>
-      <p class="form-note">This opens your mail client with the message prepared. Emailing me directly reaches me faster.</p>
-    </form>
-  </div>
-
-  <!-- Drawn rather than drawn-on: motion.js runs this line's dasharray off
-       the scroll position, so it completes exactly as the footer arrives. -->
-  <svg class="contact-rule" viewBox="0 0 1000 1" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="0" y1="0.5" x2="1000" y2="0.5"></line>
-  </svg>
-
-  <footer class="site-foot">
-    <span>&copy; 2026 Anirud Iyengar</span>
-    <span>Built from scratch &middot; Waterloo, ON</span>
-  </footer>
 </section>
 
 </main>
 
+<!-- flush: the achievement band above already draws the seam. -->
+<div class="page-foot flush">
+  <footer class="site-foot">
+    <span>&copy; 2026 Anirud Iyengar</span>
+    <span class="foot-links">
+      <a href="mailto:iyengar.anirud@gmail.com">email</a>
+      <a href="https://github.com/AnirudIye" target="_blank" rel="noopener">github</a>
+      <a href="https://www.linkedin.com/in/anirud-iyengar-93b0ba3b5/" target="_blank" rel="noopener">linkedin</a>
+    </span>
+  </footer>
+</div>
+
 <script src="vendor/anime.umd.min.js"></script>
 <script src="script.js?v=12"></script>
-<script src="motion.js?v=14"></script>
-<script src="interactions.js?v=14"></script>
-<script src="text.js?v=12"></script>
-<script src="backgrounds.js?v=17"></script>
+<script src="motion.js?v=15"></script>
+<script src="interactions.js?v=15"></script>
+<script src="text.js?v=13"></script>
+<script src="backgrounds.js?v=18"></script>
 </body>
 </html>

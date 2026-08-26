@@ -329,7 +329,12 @@
         }
 
         ctx.globalAlpha = Math.min(1, 0.35 + eased * 0.65);
-        ctx.fillStyle = p.seed > 0.82 ? '#e0a03c' : '#dbe4ea';
+        /* Plum ink with violet and teal flecks, matching --ink, --violet
+           and --teal in the stylesheet. A token change will not reach
+           these; edit by hand. */
+        ctx.fillStyle = p.seed > 0.91 ? '#115a50'
+          : p.seed > 0.82 ? '#5b4193'
+          : '#3d2f57';
         /* fillRect rather than arc: at two pixels the shape is
            indistinguishable and the cost is not. */
         ctx.fillRect(x, y, 2, 2);
