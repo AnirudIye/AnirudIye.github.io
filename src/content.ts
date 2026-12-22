@@ -1,0 +1,115 @@
+// Every fact here comes from my resume and experience bank; keep the two in step.
+
+export const STOPS = ['#10121E', '#2D1827', '#7C2D32', '#C57B71', '#E2D3CE'];
+
+export const SECTIONS = [
+  { id: 'top', label: 'Intro' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'before', label: 'Before' },
+  { id: 'code', label: 'Code' },
+  { id: 'contact', label: 'Contact' }
+];
+
+export const LINKS = {
+  email: 'apiyenga@uwaterloo.ca',
+  github: 'https://github.com/AnirudIye',
+  linkedin: 'https://www.linkedin.com/in/anirud-iyengar-93b0ba3b5/',
+  resume: `${import.meta.env.BASE_URL}resume.pdf` // the current resume with the phone number left off
+};
+
+type Shot = [file: string, alt: string];
+
+export type Project = {
+  id: string;
+  name: string;
+  what: string;
+  proof: string;
+  stack: string;
+  shot: Shot;
+  darkShot?: Shot; // only where the project itself has a dark side
+  links: [label: string, href: string][];
+};
+
+export const PROJECTS: Project[] = [
+  {
+    id: 'difflens',
+    name: 'DiffLens',
+    what: 'An AI reviewer for GitHub pull requests that checks every file and line the model cites against the commit.',
+    proof: 'Credential-scanner alerts fell from 216 to 32 across 7 public repos, including Flask and Zod. 564 tests cover the API.',
+    stack: 'Python, FastAPI, Next.js, PostgreSQL, Redis, Docker',
+    shot: ['difflens-light.webp', 'DiffLens findings on checkout/payments.py, with a committed AWS key marked critical'],
+    darkShot: ['difflens-dark.webp', 'DiffLens findings on checkout/payments.py, with a committed AWS key marked critical'],
+    links: [
+      ['Try the demo', 'https://difflens-zeta.vercel.app/demo'],
+      ['Source', 'https://github.com/AnirudIye/difflens']
+    ]
+  },
+  {
+    id: 'strikeline',
+    name: 'Strikeline',
+    what: 'A model that predicts the winner of a UFC fight after every round, then paper-trades Kalshi and Polymarket while the fight is still going.',
+    proof: 'On the 58 newest fights, all held out of training, it picked the winner at 76.4% of round breaks. Each market picked 68.2%.',
+    stack: 'Python, polars, scikit-learn, ONNX Runtime',
+    shot: ['strikeline-light.webp', 'Strikeline scorecard: the model picked the winner 76.4% of the time, Kalshi and Polymarket 68.2%'],
+    darkShot: ['strikeline-dark.webp', 'Strikeline home page: a live UFC model that predicts who wins after every round'],
+    links: [
+      ['Visit the site', 'https://anirudiye.github.io/strikeline/'],
+      ['Source', 'https://github.com/AnirudIye/strikeline']
+    ]
+  },
+  {
+    id: 'footyboard',
+    name: 'FootyBoard',
+    what: 'A soccer tactics board that a whole coaching staff edits together in the browser, with no account.',
+    proof: 'It has peaked at 50+ people editing at once across the site, over 23 live sessions. In load tests, moves reached other screens in under 50 ms.',
+    stack: 'React 19, TypeScript, Konva, Node.js, PostgreSQL',
+    shot: ['footyboard-light.webp', 'The FootyBoard editor: red and blue teams on a pitch, with drawing tools below'],
+    darkShot: ['footyboard-dark.webp', 'The FootyBoard editor: red and blue teams on a pitch, with drawing tools below'],
+    links: [
+      ['Open the board', 'https://www.footyboard.me/'],
+      ['Source', 'https://github.com/AnirudIye/FootyBoard']
+    ]
+  },
+  {
+    id: 'clear-a-yard',
+    name: 'Clear A Yard',
+    what: 'A Roblox game about clearing overgrown yards. I led development.',
+    proof: '16,800+ visits and 218 favorites within 10 weeks of launch.',
+    stack: 'Luau, Roblox Studio',
+    shot: ['clearayard.webp', 'Clear A Yard key art: a Roblox character between a burnt-out house and a tidy one with a blue roof'],
+    links: [['Play on Roblox', 'https://www.roblox.com/games/126994628128588/Clear-A-Yard']]
+  },
+  {
+    id: 'betterdresser',
+    name: 'BetterDresser',
+    what: 'Picks a daily outfit from the clothes you own, using live weather and your calendar.',
+    proof: '10 deploys with no rollbacks, each gated on 240+ tests.',
+    stack: 'FastAPI, React, TypeScript, PostgreSQL',
+    shot: ['betterdresser.webp', 'BetterDresser outfit for today: a trench, striped tee, dark denim and white sneakers'],
+    links: [
+      ['Open the app', 'https://betterdresser.vercel.app/'],
+      ['Source', 'https://github.com/AnirudIye/Wardrobe-builder-app']
+    ]
+  }
+];
+
+export const BEFORE = [
+  {
+    place: 'Pickering High School Robotics',
+    role: 'Team lead',
+    when: 'Sep 2024 to Jun 2026',
+    text: 'I led 22 students to a second straight top-10 finish at Skills Ontario, and ran the build of 4 robots from first pitch to final testing. I also wrote the autonomous routines in Python: the robot found, collected and shot game pieces using a VEX vision sensor.'
+  },
+  {
+    place: 'Marilake Academy',
+    role: 'Volunteer class tutor',
+    when: 'Nov 2023 to Jun 2024',
+    text: 'I taught math and English to 45 students in Grades 6 to 8. Their average unit test score rose 15% after I replaced worksheet drills with learning games. I also built them a web app for learning during and after class.'
+  }
+];
+
+export const SKILLS = [
+  ['Languages', 'Python, TypeScript, Java, C++, C, SQL, HTML/CSS, C#, Luau'],
+  ['Frameworks', 'FastAPI, React 19, Next.js, Tailwind CSS, scikit-learn, polars, Konva, Pytest, Unity'],
+  ['Tools', 'PostgreSQL, Supabase, Redis, Docker, Git, GitHub Actions, Vercel, WebSockets, ONNX Runtime, Cloudflare Tunnel']
+];

@@ -1,169 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anirud Iyengar</title>
-<meta name="description" content="Anirud Iyengar. Computer Science at the University of Waterloo, beginning September 2026. Builder of FootyBoard and BetterDresser, both live. Seeking a Summer 2027 co-op.">
-<meta name="author" content="Anirud Iyengar">
-<meta property="og:title" content="Anirud Iyengar">
-<meta property="og:description" content="Computer Science at Waterloo, beginning September 2026. Two shipped projects and four years of competitive robotics.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#f6f2fb">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%235b4193'/><text x='16' y='22' font-family='monospace' font-size='14' font-weight='500' fill='%23f6f2fb' text-anchor='middle'>AI</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<!-- ?v= is bumped whenever styles.css or a JS file changes. GitHub Pages
-     serves assets with a 10 minute cache and returning visitors otherwise
-     sit on a stale stylesheet against fresh markup. -->
-<link rel="stylesheet" href="styles.css?v=21">
-</head>
-<body>
-
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="site-head">
-  <a class="wordmark" href="index.html">
-    <span class="monogram" aria-hidden="true">AI</span>
-    <span>anirud.dev</span>
-  </a>
-  <nav class="head-nav" aria-label="Primary">
-    <a href="index.html" aria-current="page">about</a>
-    <a href="experience.html">experience</a>
-    <a href="future.html">future</a>
-    <a href="resume.html">resume</a>
-  </nav>
-  <div class="head-social">
-    <a href="mailto:iyengar.anirud@gmail.com" aria-label="Email">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
-    </a>
-    <a href="https://github.com/AnirudIye" target="_blank" rel="noopener" aria-label="GitHub">
-      <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-    </a>
-    <a href="https://www.linkedin.com/in/anirud-iyengar-93b0ba3b5/" target="_blank" rel="noopener" aria-label="LinkedIn">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5v6"/><path d="M7.5 7.6v.1"/><path d="M11.5 16.5v-6"/><path d="M11.5 13c0-1.4 1-2.5 2.4-2.5s2.6 1 2.6 2.6v3.4"/></svg>
-    </a>
-    <a class="btn-resume" href="resume.pdf" data-needs-url="resume" data-trace target="_blank" rel="noopener">résumé.pdf <span aria-hidden="true">&#8599;</span></a>
-  </div>
-</header>
-
-<main id="main">
-
-<!-- 01 / INTRO. data-field-until pins the ambient field's bottom edge to
-     this section, so it stops exactly on the achievement band's seam. -->
-<section class="intro" data-field-until>
-  <div class="intro-main">
-    <p class="kicker kicker-violet">01 / INTRO</p>
-
-    <div class="terminal">
-      <div class="term-bar">
-        <span class="dot dot-rose"></span><span class="dot dot-gold"></span><span class="dot dot-teal"></span>
-        <span class="term-path">zsh &middot; ~/anirud</span>
-      </div>
-      <div class="term-body">
-        <div class="term-line">
-          <span class="prompt-arrow">&#10148;</span>
-          <span class="prompt-tilde">~</span>
-          <span id="typed"></span><span class="caret" aria-hidden="true"></span>
-        </div>
-        <div class="term-reveal" id="reveal" hidden>
-          <h1>Anirud Iyengar</h1>
-          <p class="lede">Computer Science at the University of Waterloo, beginning September 2026. I build and ship <span data-rotate='["web applications","real-time interfaces","AI-backed tools"]'>web applications</span>.</p>
-          <div class="tags">
-            <span class="tag tag-violet">open to Summer 2027 co-op</span>
-            <span class="tag tag-teal">Waterloo, ON</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="statusbar">
-      <span class="status-live"><span class="pulse"></span>available S2027</span>
-      <span class="divider"></span>
-      <span id="clock">--:--</span> Waterloo
-      <span class="divider"></span>
-      <span>term 1A</span>
-      <span class="status-end">first co-op S2027</span>
-    </div>
-
-    <div class="quicklinks">
-      <a href="experience.html"><span class="arrow">&rarr;</span><span data-sweep>view shipped projects</span><span class="ql-meta">2 live</span></a>
-      <a href="resume.pdf" data-needs-url="resume" target="_blank" rel="noopener"><span class="arrow">&rarr;</span><span data-sweep>open résumé.pdf</span><span class="ql-meta">1 page</span></a>
-      <a href="mailto:iyengar.anirud@gmail.com"><span class="arrow">&rarr;</span><span data-sweep>mail iyengar.anirud@gmail.com</span><span class="ql-meta">reply in a day or two</span></a>
-    </div>
-  </div>
-
-  <aside class="intro-side">
-    <p class="kicker">ABOUT</p>
-    <div class="portrait" data-needs-url="portrait">
-      <span>Portrait photo</span>
-    </div>
-    <p class="body-strong">Two of my projects are live: a collaborative tactics board for soccer, and a wardrobe application that catalogues clothing from photographs.</p>
-    <p class="body-quiet">Four years of competitive robotics before Waterloo, eighth in Ontario twice, and a distinction in every mathematics contest I have written.</p>
-    <dl class="factlist">
-      <div><dt>Program</dt><dd>CS, Waterloo</dd></div>
-      <div><dt>Term</dt><dd>1A &middot; Fall 2026</dd></div>
-      <div><dt>Stack</dt><dd class="accent-orchid">TypeScript &middot; Python &middot; React</dd></div>
-    </dl>
-  </aside>
-</section>
-
-<!-- 02 / SCHOOL -->
-<section class="marquee-section" id="achievements">
-  <div class="marquee-head">
-    <div>
-      <p class="kicker kicker-teal">02 / SCHOOL</p>
-      <h2 data-particles>Before Waterloo</h2>
-    </div>
-    <span class="hint">hover to pause</span>
-  </div>
-
-  <div class="marquee-rows">
-    <div class="marquee" data-speed="58"><div class="marquee-track" data-row="a">
-      <div class="ach"><p class="ach-kicker violet">SKILLS ONTARIO COMPETITION</p><p class="ach-title">Robotics, eighth in the province, 2024 and 2025</p></div>
-      <div class="ach"><p class="ach-kicker violet">CANADIAN SENIOR MATHEMATICS CONTEST</p><p class="ach-title">Distinction, 2024 and 2025</p></div>
-      <div class="ach"><p class="ach-kicker violet">OAPT GRADE 11 PHYSICS CONTEST</p><p class="ach-title">Distinction, 2025</p></div>
-      <div class="ach"><p class="ach-kicker violet">AVOGADRO EXAM</p><p class="ach-title">Distinction and first in the school, 2025</p></div>
-      <div class="ach"><p class="ach-kicker violet">EUCLID, FERMAT AND CAYLEY CONTESTS</p><p class="ach-title">Distinction in every contest written</p></div>
-    </div></div>
-
-    <div class="marquee" data-speed="72"><div class="marquee-track" data-row="b">
-      <div class="ach"><p class="ach-kicker orchid">ROBOTICS CLUB</p><p class="ach-title">Club executive, two years</p></div>
-      <div class="ach"><p class="ach-kicker orchid">TUTORING</p><p class="ach-title">Mathematics and science, private and Marilake</p></div>
-      <div class="ach"><p class="ach-kicker orchid">SCHOOL MATH TEAM</p><p class="ach-title">Won multiple Waterloo math contests across 2025 and 2026</p></div>
-      <div class="ach"><p class="ach-kicker orchid">UNITY</p><p class="ach-title">Game builds shipped on my own time</p></div>
-      <div class="ach"><p class="ach-kicker orchid">ELECTRONICS</p><p class="ach-title">Arduino builds, circuit design and assembly</p></div>
-    </div></div>
-
-    <div class="marquee" data-speed="64"><div class="marquee-track" data-row="c">
-      <div class="ach"><p class="ach-kicker teal">YOUTUBE</p><p class="ach-title">10+ hours of educational content published</p></div>
-      <div class="ach"><p class="ach-kicker teal">CERTIFICATIONS</p><p class="ach-title">Standard First Aid and National Lifeguard, Lifesaving Society</p></div>
-      <div class="ach"><p class="ach-kicker teal">PIANO</p><p class="ach-title">Royal Conservatory of Music, Level 5</p></div>
-      <div class="ach"><p class="ach-kicker teal">SOCCER</p><p class="ach-title">Played competitively and recreationally, and the reason FootyBoard exists</p></div>
-    </div></div>
-  </div>
-</section>
-
-</main>
-
-<!-- flush: the achievement band above already draws the seam. -->
-<div class="page-foot flush">
-  <footer class="site-foot">
-    <span>&copy; 2026 Anirud Iyengar</span>
-    <span class="foot-links">
-      <a href="mailto:iyengar.anirud@gmail.com">email</a>
-      <a href="https://github.com/AnirudIye" target="_blank" rel="noopener">github</a>
-      <a href="https://www.linkedin.com/in/anirud-iyengar-93b0ba3b5/" target="_blank" rel="noopener">linkedin</a>
-    </span>
-  </footer>
-</div>
-
-<script src="vendor/anime.umd.min.js"></script>
-<script src="script.js?v=12"></script>
-<script src="motion.js?v=15"></script>
-<script src="interactions.js?v=15"></script>
-<script src="text.js?v=13"></script>
-<script src="backgrounds.js?v=18"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Anirud Iyengar</title>
+    <meta name="description" content="Anirud Iyengar studies computer science at the University of Waterloo, built DiffLens, Strikeline and FootyBoard, and is looking for a Summer 2027 co-op." />
+    <meta property="og:title" content="Anirud Iyengar" />
+    <meta property="og:description" content="Computer science at Waterloo. DiffLens, Strikeline, FootyBoard and a Roblox game." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#10121E" />
+    <link rel="icon" href="./favicon.png?v=2" type="image/png" sizes="48x48" />
+    <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
+    <script>
+      try {
+        var saved = localStorage.getItem('theme');
+      } catch (e) {}
+      document.documentElement.dataset.theme =
+        saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

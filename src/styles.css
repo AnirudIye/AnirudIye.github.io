@@ -1,0 +1,554 @@
+/* Palette: the five stops of the "Shrine gate" gradient. Dark mode walks the page down the
+   dark end (g0 to g4, one per section), light mode down the light end. */
+:root {
+  --s0: #10121e;
+  --s1: #2d1827;
+  --s2: #7c2d32;
+  --s3: #c57b71;
+  --s4: #e2d3ce;
+  --s23: #a4544f;
+
+  --g0: var(--s0);
+  --g1: color-mix(in oklab, var(--s0), var(--s1));
+  --g2: var(--s1);
+  --g3: color-mix(in oklab, var(--s1), var(--s2));
+  --g4: var(--s2);
+  --ink: #f6eeeb;
+  --soft: #d9c5bf;
+  --rule: var(--s3);
+  --plate: var(--s0);
+  --c0: var(--s1);
+  --c1: var(--s2);
+  --c2: var(--s23);
+  --c3: var(--s3);
+  --c4: var(--s4);
+
+  --rail: 4.5rem;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --gap: clamp(3.5rem, 10svh, 6rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: dark;
+  scrollbar-color: var(--rule) var(--g0);
+}
+
+:root[data-theme='light'] {
+  --g0: var(--s4);
+  --g1: color-mix(in oklab, var(--s4), var(--s3) 17.5%);
+  --g2: color-mix(in oklab, var(--s4), var(--s3) 35%);
+  --g3: color-mix(in oklab, var(--s4), var(--s3) 52.5%);
+  --g4: color-mix(in oklab, var(--s4), var(--s3) 70%);
+  --ink: var(--s0);
+  --soft: var(--s1);
+  --rule: var(--s2);
+  --plate: #f6eeeb;
+  --c0: var(--s4);
+  --c1: var(--s3);
+  --c2: var(--s23);
+  --c3: var(--s2);
+  --c4: var(--s1);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--g0);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font: 400 1rem/1.55 'Mona Sans Variable', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--rule);
+  color: var(--g0);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ---------- background and rail ---------- */
+
+.waves {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+.gl .waves {
+  display: block;
+}
+
+.rail {
+  position: fixed;
+  z-index: 2;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  display: grid;
+  grid-template-rows: repeat(5, 1fr) var(--rail);
+}
+
+.rail a,
+.rail button {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 450;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* the mode switch is a tile of the other mode's ground */
+.rail button {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: var(--s4);
+  color: var(--s0);
+}
+
+[data-theme='light'] .rail button {
+  background: var(--s0);
+  color: var(--s4);
+}
+
+.rail svg {
+  transition: transform 160ms var(--ease-out);
+}
+
+.rail button:active svg {
+  transform: scale(0.9);
+}
+
+.rail button:focus-visible {
+  outline-color: currentColor;
+}
+
+.rail span {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  transition: transform 160ms var(--ease-out);
+}
+
+.rail a:active span {
+  transform: scale(0.95);
+}
+
+.rail a[aria-current] {
+  font-weight: 800;
+  font-stretch: 115%;
+}
+
+.rail :focus-visible {
+  outline-offset: -6px;
+}
+
+/* ---------- page ---------- */
+
+main {
+  margin-left: var(--rail);
+}
+
+section {
+  color: var(--ink);
+  padding-inline: var(--gutter);
+  scroll-margin-top: calc(var(--gap) * 0.8);
+}
+
+/* without WebGL the same colours run down the page as one plain gradient */
+html:not(.gl) {
+  .seam:nth-of-type(1) { background: linear-gradient(var(--g0), var(--g1)); }
+  .seam:nth-of-type(2) { background: linear-gradient(var(--g1), var(--g2)); }
+  .seam:nth-of-type(3) { background: linear-gradient(var(--g2), var(--g3)); }
+  .seam:nth-of-type(4) { background: linear-gradient(var(--g3), var(--g4)); }
+  #projects { background: var(--g1); }
+  #before { background: var(--g2); }
+  #code { background: var(--g3); }
+  #contact { background: var(--g4); }
+}
+
+section > * {
+  max-width: 70rem;
+}
+
+.seam {
+  height: var(--gap);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 11.5vw, 6rem);
+  font-weight: 560;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  margin-left: -0.05em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 560;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+
+h2.small {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+h3 {
+  font-size: 1.375rem;
+  font-weight: 620;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+p,
+li,
+dd {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.lede {
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  touch-action: manipulation;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  font-weight: 620;
+  transition: transform 140ms var(--ease-out);
+}
+
+.links a:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .commit-grid i:hover {
+    outline: 2px solid var(--ink);
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .rail a:hover span {
+    transform: translateX(-3px);
+  }
+}
+
+/* intro */
+
+.intro {
+  padding-top: clamp(4rem, 20svh, 11rem);
+}
+
+.intro-text {
+  width: fit-content;
+}
+
+.intro .lede {
+  margin-top: 1.25rem;
+}
+
+.intro .links {
+  margin-top: 0.25rem;
+}
+
+.intro h2 {
+  margin-top: 1rem;
+}
+
+.intro ul {
+  padding: 0;
+  list-style: none;
+}
+
+.intro li {
+  max-width: 43rem; /* the waves calm down around text, so a wider line would dim the big one */
+}
+
+.intro li + li {
+  margin-top: 0.25rem;
+}
+
+/* projects */
+
+.projects {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 2.25rem;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  scroll-margin-top: 3rem;
+}
+
+.shot {
+  display: block;
+  background: var(--plate);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.label {
+  display: grid;
+  gap: 0.375rem;
+  width: fit-content;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.25rem;
+}
+
+.title .links {
+  gap: 0 1.25rem;
+}
+
+/* before */
+
+.entries {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
+}
+
+.entries p + p {
+  margin-top: 0.375rem;
+}
+
+/* code: the commit map runs through the page's five stops */
+
+#code > .soft {
+  margin-top: 0.5rem;
+}
+
+.proof {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2rem 3rem;
+}
+
+.commits {
+  width: fit-content;
+  max-width: 100%;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  background: var(--plate);
+  color: var(--soft);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.commit-grid {
+  display: grid;
+  gap: clamp(2px, 0.4vw, 4px);
+  padding: 0 2px 2px 0; /* room for the hover outline */
+  overflow-x: auto;
+}
+
+.commit-month {
+  width: 0;
+  white-space: nowrap;
+  margin-bottom: 0.25rem;
+}
+
+.commit-weekday {
+  align-self: center;
+  height: 0;
+  line-height: 0;
+  padding-right: 0.5rem;
+}
+
+.commits i {
+  aspect-ratio: 1;
+  background: var(--c0);
+}
+
+.commits [data-level='1'] { background: var(--c1); }
+.commits [data-level='2'] { background: var(--c2); }
+.commits [data-level='3'] { background: var(--c3); }
+.commits [data-level='4'] { background: var(--c4); }
+
+.commit-foot {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.commit-key {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.commit-key i {
+  width: 0.75rem;
+}
+
+.commit-key i:first-of-type { margin-left: 0.25rem; }
+.commit-key i:last-of-type { margin-right: 0.25rem; }
+
+.skills {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.skills dt {
+  font-weight: 700;
+}
+
+/* contact */
+
+#contact {
+  min-height: 60svh; /* keeps the page tall enough for Code to reach the top when jumped to */
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 2rem;
+}
+
+.address {
+  max-width: none;
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.address a {
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.14em;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 3rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.skip {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--g0);
+}
+
+.skip:not(:focus) {
+  transform: translateY(-110%);
+}
+
+/* ---------- small screens: the rail lies down along the bottom ---------- */
+
+@media (max-width: 52rem) {
+  .rail {
+    inset: auto 0 0 0;
+    width: auto;
+    grid-template: calc(3.25rem + env(safe-area-inset-bottom, 0px)) / repeat(5, 1fr) 3.25rem;
+  }
+
+  .rail a,
+  .rail button {
+    font-size: clamp(0.6875rem, 3.6vw, 0.8125rem);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .rail span {
+    writing-mode: horizontal-tb;
+    rotate: none;
+  }
+
+  main {
+    margin-left: 0;
+    padding-bottom: calc(3.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .project,
+  .entries,
+  .proof {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project {
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail span,
+  .rail svg,
+  .links a {
+    transition: none;
+  }
+}
