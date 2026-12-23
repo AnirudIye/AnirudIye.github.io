@@ -150,7 +150,7 @@ export default function App() {
                 falloff="gaussian"
               />
             </h1>
-            <p className="lede">I'm in first-year computer science at the University of Waterloo, graduating in 2030.</p>
+            <p className="lede">I'm in first-year computer science at the University of Waterloo, graduating in 2031.</p>
             <p className="links">
               <a href={LINKS.resume}>Resume</a>
               <a href={`mailto:${LINKS.email}`}>Email</a>

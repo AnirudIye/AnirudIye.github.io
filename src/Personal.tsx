@@ -104,7 +104,7 @@ const YEARS: [year: number, events: [month: string, what: ReactNode][]][] = [
       ]
     ]
   ],
-  [2030, [['May', 'I graduate with a Bachelor of Computer Science.']]]
+  [2031, [['May', 'I graduate with a Bachelor of Computer Science.']]]
 ];
 
 // track and cover are Spotify's ids
@@ -185,7 +185,7 @@ export default function Personal() {
         <Seam />
 
         <section id="years">
-          <h2>2022 to 2030</h2>
+          <h2>2022 to 2031</h2>
           <dl className="years">
             {YEARS.map(([year, events]) => (
               <div key={year}>
