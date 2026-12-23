@@ -2,6 +2,8 @@ name: Deploy
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 9 * * 1' # every Monday, to bring the commit map up to date
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +22,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run contributions
+        continue-on-error: true # if GitHub's calendar can't be read, the build uses the saved copy
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

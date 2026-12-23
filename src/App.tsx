@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState, type MouseEvent } from 'react';
 import CommitMap from './CommitMap';
 import WaveMosaic from './WaveMosaic';
 import VariableProximity from './reactbits/VariableProximity';
@@ -7,15 +7,26 @@ import { BEFORE, LINKS, PROJECTS, SECTIONS, SKILLS, type Project } from './conte
 
 const asOf = new Intl.DateTimeFormat('en-CA', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(contributions.asOf));
 
-function Rail({ light, onToggle }: { light: boolean; onToggle: () => void }) {
+type RailProps = { sections: typeof SECTIONS; light: boolean; onToggle: () => void };
+
+export function Rail({ sections, light, onToggle }: RailProps) {
   const [active, setActive] = useState('top');
+
+  // rendering replaces the section the browser was about to scroll to, so finish the trip for a link
+  // straight to one; after a reload or going back, the browser puts readers where they were
+  useEffect(() => {
+    const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    if (visit?.type === 'navigate' && scrollY === 0) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, []);
 
   useEffect(() => {
     // the current section is the last one to pass the top quarter, or the final one at the end of the page
     const update = () => {
       const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-      const passed = SECTIONS.filter(s => document.getElementById(s.id)!.getBoundingClientRect().top < innerHeight / 4);
-      setActive((atEnd ? SECTIONS : passed).at(-1)?.id ?? 'top');
+      const passed = sections.filter(s => document.getElementById(s.id)!.getBoundingClientRect().top < innerHeight / 4);
+      setActive((atEnd ? sections : passed).at(-1)?.id ?? 'top');
     };
     update();
     addEventListener('scroll', update, { passive: true });
@@ -24,11 +35,11 @@ function Rail({ light, onToggle }: { light: boolean; onToggle: () => void }) {
       removeEventListener('scroll', update);
       removeEventListener('resize', update);
     };
-  }, []);
+  }, [sections]);
 
   return (
     <nav className="rail" aria-label="Sections">
-      {SECTIONS.map((s, i) => (
+      {sections.map((s, i) => (
         <a
           key={s.id}
           href={`#${s.id}`}
@@ -57,18 +68,29 @@ function Rail({ light, onToggle }: { light: boolean; onToggle: () => void }) {
 }
 
 function ProjectEntry({ project, light }: { project: Project; light: boolean }) {
+  const [playing, setPlaying] = useState(false);
   const [file, alt] = (!light && project.darkShot) || project.shot;
+  const main = project.links[0][1];
+  const play = (e: MouseEvent) => {
+    e.preventDefault();
+    setPlaying(true);
+  };
+  const onClick = main.endsWith('.mp4') ? play : undefined; // a clip plays where the picture was
   return (
     <article className="project" id={project.id}>
-      <a className="shot" href={project.links[0][1]} tabIndex={-1}>
-        <img src={`${import.meta.env.BASE_URL}shots/${file}`} alt={alt} width={1600} height={1000} loading="lazy" />
-      </a>
+      {playing ? (
+        <video className="shot" src={main} aria-label={alt} width={1600} height={1000} autoPlay muted loop playsInline controls />
+      ) : (
+        <a className="shot" href={main} tabIndex={-1} onClick={onClick}>
+          <img src={`${import.meta.env.BASE_URL}shots/${file}`} alt={alt} width={1600} height={1000} loading="lazy" />
+        </a>
+      )}
       <div className="label">
         <div className="title">
           <h3>{project.name}</h3>
           <p className="links">
             {project.links.map(([label, href]) => (
-              <a key={href} href={href} aria-label={`${label}: ${project.name}`}>
+              <a key={href} href={href} aria-label={`${label}: ${project.name}`} onClick={href === main ? onClick : undefined}>
                 {label}
               </a>
             ))}
@@ -82,11 +104,12 @@ function ProjectEntry({ project, light }: { project: Project; light: boolean }) 
   );
 }
 
-const Seam = () => <div className="seam" aria-hidden="true" />;
+export const Seam = () => <div className="seam" aria-hidden="true" />;
 
-export default function App() {
-  // index.html sets the first theme before anything paints: the saved choice, else the system's
-  const [light, setLight] = useState(document.documentElement.dataset.theme === 'light');
+export function useTheme() {
+  // index.html sets the first theme before anything paints: the saved choice, else the system's.
+  // There is no document when scripts/prerender.mjs renders the page.
+  const [light, setLight] = useState(() => typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light');
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = light ? 'light' : 'dark';
@@ -102,13 +125,19 @@ export default function App() {
     }
   };
 
+  return [light, toggle] as const;
+}
+
+export default function App() {
+  const [light, toggle] = useTheme();
+
   return (
     <>
       <a className="skip" href="#projects">
         Skip to projects
       </a>
       <WaveMosaic light={light} />
-      <Rail light={light} onToggle={toggle} />
+      <Rail sections={SECTIONS} light={light} onToggle={toggle} />
       <main>
         <section id="top" className="intro">
           <div className="intro-text">
@@ -121,7 +150,7 @@ export default function App() {
                 falloff="gaussian"
               />
             </h1>
-            <p className="lede">I study computer science at the University of Waterloo.</p>
+            <p className="lede">I'm in first-year computer science at the University of Waterloo, graduating in 2030.</p>
             <p className="links">
               <a href={LINKS.resume}>Resume</a>
               <a href={`mailto:${LINKS.email}`}>Email</a>
@@ -131,11 +160,11 @@ export default function App() {
             <h2 className="small">Currently</h2>
             <ul>
               <li>
-                Developing Kestrel, an autonomous drone that uses face recognition to follow a person and target them with
-                a water gun
+                Developing <a href="#kestrel">Kestrel</a>, an autonomous drone that uses face recognition to follow a person
+                and target them with a water gun
               </li>
               <li>
-                Looking for a <a href="#contact">Summer 2027 co-op</a>, my first work term
+                Looking for a <a href="#contact">Summer 2027 co-op</a> (May to August), my first work term
               </li>
             </ul>
           </div>
@@ -189,7 +218,9 @@ export default function App() {
 
         <section id="contact">
           <h2>I'm looking for a Summer 2027 co-op</h2>
-          <p className="lede">If you're hiring, or want to talk through any of these projects, write to me.</p>
+          <p className="lede">
+            I'm free from May to August 2027. If you're hiring, or want to talk through any of these projects, write to me.
+          </p>
           <p className="address">
             <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
           </p>

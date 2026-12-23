@@ -7,9 +7,10 @@ npm install
 npm run dev
 ```
 
-Pushing to `main` builds and publishes the site.
+Pushing to `main` builds and publishes the site. It also rebuilds every Monday, so the commit map stays current.
 
 - `src/content.ts` holds the projects, experience and skills.
 - `src/WaveMosaic.tsx` is the WebGL background.
 - `src/reactbits/` holds a component from [React Bits](https://reactbits.dev), under the license in that folder.
-- `npm run contributions` refreshes the commit map from my GitHub profile.
+- `scripts/prerender.mjs` writes the page's text into the built HTML.
+- `npm run contributions` refreshes the saved commit map from my GitHub profile.

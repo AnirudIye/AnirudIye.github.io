@@ -71,6 +71,15 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    id: 'kestrel',
+    name: 'Kestrel',
+    what: "A drone that turns to face a person and aims a water gun at them. Four of us are building it, and it isn't finished yet.",
+    proof: "It has tracked a face in flight for up to 97 seconds, though we've only fired the gun on the ground. I wrote the targeting that keeps it on one person instead of jumping between people.",
+    stack: 'Python, OpenCV, Raspberry Pi 4, PX4, MAVLink',
+    shot: ['kestrel.webp', 'Kestrel on the grass: a red and white quadcopter with a water tank and pump slung under it'],
+    links: [['Watch a test flight', `${import.meta.env.BASE_URL}kestrel.mp4`]] // the repo is private
+  },
+  {
     id: 'clear-a-yard',
     name: 'Clear A Yard',
     what: 'A Roblox game about clearing overgrown yards. I led development.',

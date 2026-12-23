@@ -175,10 +175,10 @@ html:not(.gl) {
   .seam:nth-of-type(2) { background: linear-gradient(var(--g1), var(--g2)); }
   .seam:nth-of-type(3) { background: linear-gradient(var(--g2), var(--g3)); }
   .seam:nth-of-type(4) { background: linear-gradient(var(--g3), var(--g4)); }
-  #projects { background: var(--g1); }
-  #before { background: var(--g2); }
-  #code { background: var(--g3); }
-  #contact { background: var(--g4); }
+  section:nth-of-type(2) { background: var(--g1); }
+  section:nth-of-type(3) { background: var(--g2); }
+  section:nth-of-type(4) { background: var(--g3); }
+  section:nth-of-type(5) { background: var(--g4); }
 }
 
 section > * {
@@ -291,6 +291,7 @@ a {
 
 .intro .lede {
   margin-top: 1.25rem;
+  max-width: 64ch; /* one line on a laptop */
 }
 
 .intro .links {
@@ -335,7 +336,8 @@ a {
   background: var(--plate);
 }
 
-.shot img {
+.shot img,
+video.shot {
   display: block;
   width: 100%;
   height: auto;
@@ -384,6 +386,7 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 2rem 3rem;
+  align-items: start; /* the map's panel ends where the map does, however long the skills beside it run */
 }
 
 .commits {
