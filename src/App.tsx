@@ -156,6 +156,7 @@ export default function App() {
               <a href={`mailto:${LINKS.email}`}>Email</a>
               <a href={LINKS.github}>GitHub</a>
               <a href={LINKS.linkedin}>LinkedIn</a>
+              <a href={LINKS.personal}>Personal page</a>
             </p>
             <h2 className="small">Currently</h2>
             <ul>

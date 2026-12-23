@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Everything else | Anirud Iyengar</title>
+    <meta name="description" content="Anirud Iyengar outside of work: the years so far, six favourite songs, soccer, piano and lifeguarding." />
+    <link rel="canonical" href="https://anirudiye.github.io/personal/" />
+    <!-- the card people see when the link is shared; the image needs its full address -->
+    <meta property="og:title" content="Everything else | Anirud Iyengar" />
+    <meta property="og:description" content="The years so far, six favourite songs, soccer, piano and lifeguarding." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anirudiye.github.io/personal/" />
+    <meta property="og:image" content="https://anirudiye.github.io/card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Anirud Iyengar, computer science at Waterloo, over waves of red and plum mosaic tiles" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#10121E" />
+    <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <script>
+      try {
+        var saved = localStorage.getItem('theme');
+      } catch (e) {}
+      document.documentElement.dataset.theme =
+        saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/personal-main.tsx"></script>
+  </body>
+</html>

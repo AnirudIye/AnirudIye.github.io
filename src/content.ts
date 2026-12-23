@@ -14,6 +14,7 @@ export const LINKS = {
   email: 'apiyenga@uwaterloo.ca',
   github: 'https://github.com/AnirudIye',
   linkedin: 'https://www.linkedin.com/in/anirud-iyengar-93b0ba3b5/',
+  personal: `${import.meta.env.BASE_URL}personal/`,
   resume: `${import.meta.env.BASE_URL}resume.pdf` // the current resume with the phone number left off
 };
 
