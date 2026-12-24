@@ -2,7 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { Rail, Seam, useTheme } from './App';
 import WaveMosaic from './WaveMosaic';
-import { LINKS } from './content';
+import { LINKS, PLACES } from './content';
 import { covers } from './covers';
 import VariableProximity from './reactbits/VariableProximity';
 
@@ -16,21 +16,40 @@ const SECTIONS = [
 
 // from my resume and experience bank, plus dates the bank lacks: Skills Ontario (it runs every May), band, math team, Chemistry Club
 const YEARS: [year: number, events: [month: string, what: ReactNode][]][] = [
-  [2022, [['September', 'I started at Pickering High School in Ajax, and spent my first year in the school band.']]],
+  [
+    2022,
+    [
+      [
+        'September',
+        <>
+          I started at <a href={PLACES.pickering}>Pickering High School</a> in Ajax, and spent my first year in the school band.
+        </>
+      ]
+    ]
+  ],
   [
     2023,
     [
       ['September', 'I joined the robotics team.'],
       [
         'November',
-        'I began volunteering at Marilake Academy, a private tutoring school in Scarborough. My job was admin until they ran short of tutors. I filled in for two math classes and an English one, and ended up keeping all three.'
+        <>
+          I began volunteering at <a href={PLACES.marilake}>Marilake Academy</a>, a private tutoring school in Scarborough. My job
+          was admin until they ran short of tutors. I filled in for two math classes and an English one, and ended up keeping all
+          three.
+        </>
       ]
     ]
   ],
   [
     2024,
     [
-      ['May', 'The robotics team placed in the top 10 in the province at Skills Ontario.'],
+      [
+        'May',
+        <>
+          The robotics team placed in the top 10 in the province at <a href={PLACES.skillsOntario}>Skills Ontario</a>.
+        </>
+      ],
       [
         'June',
         'I taught my last class at Marilake. My 45 students were in Grades 6 to 8, and their average unit test score rose 15% after I replaced worksheet drills with learning games. Other tutors there took up the approach.'
@@ -46,7 +65,11 @@ const YEARS: [year: number, events: [month: string, what: ReactNode][]][] = [
     [
       [
         'May',
-        'We finished in the top 10 at Skills Ontario for the second year in a row. That year I also placed in the 92nd percentile in the OAPT physics contest, and earned one of five Distinctions at my school in the Avogadro chemistry contest.'
+        <>
+          We finished in the top 10 at Skills Ontario for the second year in a row. That year I also placed in the 92nd percentile
+          in the <a href={PLACES.oapt}>OAPT physics contest</a>, and earned one of five Distinctions at my school in the{' '}
+          <a href={PLACES.avogadro}>Avogadro chemistry contest</a>.
+        </>
       ],
       ['September', 'I joined the Chemistry Club executive for my last year of high school.']
     ]
@@ -74,7 +97,10 @@ const YEARS: [year: number, events: [month: string, what: ReactNode][]][] = [
       ],
       [
         'September',
-        'I began computer science at the University of Waterloo, and finished the first term with a GPA of 3.96 out of 4.0.'
+        <>
+          I began computer science at the <a href={PLACES.waterloo}>University of Waterloo</a>, and finished the first term with a
+          GPA of 3.96 out of 4.0.
+        </>
       ],
       [
         'October',
@@ -219,15 +245,21 @@ export default function Personal() {
           <div className="entries">
             <article>
               <h3>Soccer</h3>
-              <p>I've played it competitively and for fun, and it's the reason FootyBoard exists.</p>
+              <p>
+                I've played it competitively and for fun, and it's the reason <a href="../#footyboard">FootyBoard</a> exists.
+              </p>
             </article>
             <article>
               <h3>Piano</h3>
-              <p>I'm at Level 5 with the Royal Conservatory of Music.</p>
+              <p>
+                I'm at Level 5 with the <a href={PLACES.conservatory}>Royal Conservatory of Music</a>.
+              </p>
             </article>
             <article>
               <h3>Lifeguarding</h3>
-              <p>I took the National Lifeguard and Swim Instructor courses, 120 hours between them.</p>
+              <p>
+                I took the <a href={PLACES.lifeguard}>National Lifeguard</a> and Swim Instructor courses, 120 hours between them.
+              </p>
             </article>
             <article>
               <h3>Languages</h3>

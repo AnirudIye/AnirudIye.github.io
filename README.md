@@ -9,7 +9,7 @@ npm run dev
 
 Pushing to `main` builds and publishes the site. It also rebuilds every Monday, so the commit map stays current.
 
-- `src/content.ts` holds the projects, experience and skills.
+- `src/content.tsx` holds the projects, experience and skills.
 - `src/Personal.tsx` is the personal page, at `/personal/`.
 - `src/WaveMosaic.tsx` is the WebGL background.
 - `src/reactbits/` holds a component from [React Bits](https://reactbits.dev), under the license in that folder.

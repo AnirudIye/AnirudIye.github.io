@@ -18,11 +18,24 @@ export const LINKS = {
   resume: `${import.meta.env.BASE_URL}resume.pdf` // the current resume with the phone number left off
 };
 
+// linked at the first mention on each page
+export const PLACES = {
+  waterloo: 'https://uwaterloo.ca/',
+  pickering: 'https://www.ddsb.ca/pickeringhs/',
+  marilake: 'https://www.marilakeschool.ca/',
+  skillsOntario: 'https://skillsontario.com/',
+  oapt: 'https://oaopt.wildapricot.org/contest', // spelled that way: oapt.ca itself links to it
+  avogadro: 'https://uwaterloo.ca/centre-advanced-science-education/science-contests/chemistry-high-school-exams',
+  conservatory: 'https://www.rcmusic.com/',
+  lifeguard: 'https://www.lifesavingsociety.com/lifeguarding/national-lifeguard.aspx'
+};
+
 type Shot = [file: string, alt: string];
 
 export type Project = {
   id: string;
   name: string;
+  short: string; // finishes the line "<name>, ..." in the intro
   what: string;
   proof: string;
   stack: string;
@@ -33,8 +46,19 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'kestrel',
+    name: 'Kestrel',
+    short: 'an autonomous drone that targets people with a water gun (in development)',
+    what: 'An autonomous targeting drone: an F450 quadcopter that finds a person, tracks them and shoots them with water. A Raspberry Pi 4 detects faces with OpenCV and turns the drone until its water gun is on target, while PX4 handles flight over MAVLink and holds position by GPS.',
+    proof: "It has tracked a face in flight for up to 97 seconds, though we've only fired the gun on the ground so far. I'm building it with three others, and wrote the targeting that locks onto one person instead of jumping between people.",
+    stack: 'Python, OpenCV, Raspberry Pi 4, PX4, MAVLink',
+    shot: ['kestrel.webp', 'Kestrel in flight: a red and white quadcopter against a cloudy sky, with a water tank slung under it'],
+    links: [['Watch a test flight', `${import.meta.env.BASE_URL}kestrel.mp4`]] // the repo is private
+  },
+  {
     id: 'difflens',
     name: 'DiffLens',
+    short: 'an AI code reviewer for GitHub',
     what: 'An AI reviewer for GitHub pull requests that checks every file and line the model cites against the commit.',
     proof: 'Credential-scanner alerts fell from 216 to 32 across 7 public repos, including Flask and Zod. 564 tests cover the API.',
     stack: 'Python, FastAPI, Next.js, PostgreSQL, Redis, Docker',
@@ -48,6 +72,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'strikeline',
     name: 'Strikeline',
+    short: 'a live UFC fight predictor',
     what: 'A model that predicts the winner of a UFC fight after every round, then paper-trades Kalshi and Polymarket while the fight is still going.',
     proof: 'On the 58 newest fights, all held out of training, it picked the winner at 76.4% of round breaks. Each market picked 68.2%.',
     stack: 'Python, polars, scikit-learn, ONNX Runtime',
@@ -61,6 +86,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'footyboard',
     name: 'FootyBoard',
+    short: 'a shared soccer tactics board',
     what: 'A soccer tactics board that a whole coaching staff edits together in the browser, with no account.',
     proof: 'It has peaked at 50+ people editing at once across the site, over 23 live sessions. In load tests, moves reached other screens in under 50 ms.',
     stack: 'React 19, TypeScript, Konva, Node.js, PostgreSQL',
@@ -72,17 +98,9 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
-    id: 'kestrel',
-    name: 'Kestrel',
-    what: "A drone that turns to face a person and aims a water gun at them. Four of us are building it, and it isn't finished yet.",
-    proof: "It has tracked a face in flight for up to 97 seconds, though we've only fired the gun on the ground. I wrote the targeting that keeps it on one person instead of jumping between people.",
-    stack: 'Python, OpenCV, Raspberry Pi 4, PX4, MAVLink',
-    shot: ['kestrel.webp', 'Kestrel on the grass: a red and white quadcopter with a water tank and pump slung under it'],
-    links: [['Watch a test flight', `${import.meta.env.BASE_URL}kestrel.mp4`]] // the repo is private
-  },
-  {
     id: 'clear-a-yard',
     name: 'Clear A Yard',
+    short: 'a Roblox game with 16,800+ visits',
     what: 'A Roblox game about clearing overgrown yards. I led development.',
     proof: '16,800+ visits and 218 favorites within 10 weeks of launch.',
     stack: 'Luau, Roblox Studio',
@@ -92,6 +110,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'betterdresser',
     name: 'BetterDresser',
+    short: 'a daily outfit picker',
     what: 'Picks a daily outfit from the clothes you own, using live weather and your calendar.',
     proof: '10 deploys with no rollbacks, each gated on 240+ tests.',
     stack: 'FastAPI, React, TypeScript, PostgreSQL',
@@ -105,13 +124,23 @@ export const PROJECTS: Project[] = [
 
 export const BEFORE = [
   {
-    place: 'Pickering High School Robotics',
+    place: (
+      <>
+        <a href={PLACES.pickering}>Pickering High School</a> Robotics
+      </>
+    ),
     role: 'Team lead',
     when: 'Sep 2024 to Jun 2026',
-    text: 'I led 22 students to a second straight top-10 finish at Skills Ontario, and ran the build of 4 robots from first pitch to final testing. I also wrote the autonomous routines in Python: the robot found, collected and shot game pieces using a VEX vision sensor.'
+    text: (
+      <>
+        I led 22 students to a second straight top-10 finish at <a href={PLACES.skillsOntario}>Skills Ontario</a>, and ran the
+        build of 4 robots from first pitch to final testing. I also wrote the autonomous routines in Python: the robot found,
+        collected and shot game pieces using a VEX vision sensor.
+      </>
+    )
   },
   {
-    place: 'Marilake Academy',
+    place: <a href={PLACES.marilake}>Marilake Academy</a>,
     role: 'Volunteer class tutor',
     when: 'Nov 2023 to Jun 2024',
     text: 'I taught math and English to 45 students in Grades 6 to 8. Their average unit test score rose 15% after I replaced worksheet drills with learning games. I also built them a web app for learning during and after class.'

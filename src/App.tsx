@@ -3,7 +3,7 @@ import CommitMap from './CommitMap';
 import WaveMosaic from './WaveMosaic';
 import VariableProximity from './reactbits/VariableProximity';
 import contributions from './contributions.json';
-import { BEFORE, LINKS, PROJECTS, SECTIONS, SKILLS, type Project } from './content';
+import { BEFORE, LINKS, PLACES, PROJECTS, SECTIONS, SKILLS, type Project } from './content';
 
 const asOf = new Intl.DateTimeFormat('en-CA', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(contributions.asOf));
 
@@ -150,7 +150,11 @@ export default function App() {
                 falloff="gaussian"
               />
             </h1>
-            <p className="lede">I'm in first-year computer science at the University of Waterloo, graduating in 2031.</p>
+            <p className="lede">
+              I'm in first-year computer science at the <a href={PLACES.waterloo}>University of Waterloo</a>, graduating&nbsp;in&nbsp;2031.
+              <br />
+              I'm looking for a <a href="#contact">Summer 2027 co-op</a> (May to August), my&nbsp;first&nbsp;work&nbsp;term.
+            </p>
             <p className="links">
               <a href={LINKS.resume}>Resume</a>
               <a href={`mailto:${LINKS.email}`}>Email</a>
@@ -158,15 +162,13 @@ export default function App() {
               <a href={LINKS.linkedin}>LinkedIn</a>
               <a href={LINKS.personal}>Personal page</a>
             </p>
-            <h2 className="small">Currently</h2>
+            <h2 className="small">What I've worked on</h2>
             <ul>
-              <li>
-                Developing <a href="#kestrel">Kestrel</a>, an autonomous drone that uses face recognition to follow a person
-                and target them with a water gun
-              </li>
-              <li>
-                Looking for a <a href="#contact">Summer 2027 co-op</a> (May to August), my first work term
-              </li>
+              {PROJECTS.map(p => (
+                <li key={p.id}>
+                  <a href={`#${p.id}`}>{p.name}</a>, {p.short}
+                </li>
+              ))}
             </ul>
           </div>
         </section>
@@ -186,7 +188,7 @@ export default function App() {
           <h2>Before Waterloo</h2>
           <div className="entries">
             {BEFORE.map(b => (
-              <article key={b.place}>
+              <article key={b.role}>
                 <h3>{b.place}</h3>
                 <p className="soft">
                   {b.role}, {b.when}
