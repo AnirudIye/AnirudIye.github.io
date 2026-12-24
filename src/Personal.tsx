@@ -112,7 +112,8 @@ const YEARS: [year: number, events: [month: string, what: ReactNode][]][] = [
         <>
           On the 5th, Strikeline followed a 14-fight card on its own and made all 26 of its paper-trading decisions within a
           minute of the bell. That same week I wrote the targeting for <a href="../#kestrel">Kestrel</a>, a drone with a water
-          gun that I'm building with three others.
+          gun that I'm building with three others. On the 23rd I published <a href="../#railguard">Railguard</a>, a fraud
+          detector for simulated payments.
         </>
       ]
     ]

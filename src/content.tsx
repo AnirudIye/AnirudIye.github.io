@@ -56,6 +56,19 @@ export const PROJECTS: Project[] = [
     links: [['Watch a test flight', `${import.meta.env.BASE_URL}kestrel.mp4`]] // the repo is private
   },
   {
+    id: 'railguard',
+    name: 'Railguard',
+    short: "a simulated bank's fraud detector",
+    what: 'A fraud detector that allows, holds or blocks simulated instant payments as they arrive. When its model starts missing fraud, it trains a new one, which has to pass validation before it goes live.',
+    proof: 'At 1,000 payments a second on one laptop, 99% were decided within 75\u00a0ms. Every push runs 950 tests in Python and 295 in Java.',
+    stack: 'Java, Spring Boot, Kafka Streams, Python, scikit-learn, PostgreSQL',
+    shot: ['railguard.webp', 'Railguard home page: a fraud model for instant payments that retrains when the fraud changes, beside a round trading desk in a crowd'],
+    links: [
+      ['Visit the site', 'https://anirudiye.github.io/railguard/'],
+      ['Source', 'https://github.com/AnirudIye/railguard']
+    ]
+  },
+  {
     id: 'difflens',
     name: 'DiffLens',
     short: 'an AI code reviewer for GitHub',
