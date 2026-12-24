@@ -162,6 +162,6 @@ export const BEFORE = [
 
 export const SKILLS = [
   ['Languages', 'Python, TypeScript, Java, C++, C, SQL, HTML/CSS, C#, Luau'],
-  ['Frameworks', 'FastAPI, React 19, Next.js, Tailwind CSS, scikit-learn, polars, Konva, Pytest, Unity'],
-  ['Tools', 'PostgreSQL, Supabase, Redis, Docker, Git, GitHub Actions, Vercel, WebSockets, ONNX Runtime, Cloudflare Tunnel']
+  ['Frameworks', 'FastAPI, Spring Boot, React 19, Next.js, Tailwind CSS, scikit-learn, polars, Konva, Pytest, Unity'],
+  ['Tools', 'PostgreSQL, Supabase, Redis, Kafka, Docker, Git, GitHub Actions, Vercel, WebSockets, ONNX Runtime, Cloudflare Tunnel']
 ];
