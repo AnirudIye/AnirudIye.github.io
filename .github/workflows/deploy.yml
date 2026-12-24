@@ -28,5 +28,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      - run: sleep 10 # the next step fails if it looks before GitHub has registered the upload
       - id: deployment
         uses: actions/deploy-pages@v5
