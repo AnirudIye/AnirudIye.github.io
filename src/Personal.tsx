@@ -1,15 +1,13 @@
 // The personal page, at /personal/.
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Rail, Seam, useTheme } from './App';
 import WaveMosaic from './WaveMosaic';
 import { LINKS, PLACES } from './content';
-import { covers } from './covers';
 import VariableProximity from './reactbits/VariableProximity';
 
 const SECTIONS = [
   { id: 'top', label: 'Intro' },
   { id: 'years', label: 'Years' },
-  { id: 'songs', label: 'Songs' },
   { id: 'hobbies', label: 'Hobbies' },
   { id: 'contact', label: 'Contact' }
 ];
@@ -133,53 +131,6 @@ const YEARS: [year: number, events: [month: string, what: ReactNode][]][] = [
   [2031, [['May', 'I graduate with a Bachelor of Computer Science.']]]
 ];
 
-// track and cover are Spotify's ids
-const SONGS: [title: string, artist: string, track: string, cover: string][] = [
-  ['Borderline', 'Tame Impala', '5hM5arv9KDbCHS0k9uqwjr', '58267bd34420a00d5cf83a49'],
-  ["Don't Stop 'Til You Get Enough", 'Michael Jackson', '46eu3SBuFCXWsPT39Yg3tJ', '2b74bf21c7e4f56758610949'],
-  ['We Are the People', 'Empire of the Sun', '57RHMnLMQx8Qz5V6c0E8dF', 'fffbc6bb8f405c2dacf8d64b'],
-  ["Heard 'Em Say", 'Kanye West and Adam Levine', '6yIjtVtnOBeC8SwdVHzAuF', '428d2255141c2119409a31b2'],
-  ["Hold On, We're Going Home", 'Drake and Majid Jordan', '6jdOi5U5LBzQrc4c1VT983', 'adfb5909ec66db5fbb4d06c8'],
-  ['Sunflower', 'Post Malone and Swae Lee', '3KkXRkHbMCARz0aVfEt68P', 'e2e352d89826aef6dbd5ff8f']
-];
-
-function Songs() {
-  const list = useRef<HTMLUListElement>(null);
-
-  // every title fills the column, like the names on a gig poster
-  useLayoutEffect(() => {
-    const pen = document.createElement('canvas').getContext('2d')!;
-    const fit = () =>
-      list.current?.querySelectorAll('a').forEach(title => {
-        pen.font = `640 ${title.className ? 'condensed' : 'expanded'} 100px "Mona Sans Variable"`;
-        // a letter starts a little inside its own box, B more than W: line up the ink, not the boxes
-        const inset = pen.measureText(title.text[0]).actualBoundingBoxLeft / 100;
-        const em = parseFloat(getComputedStyle(title).fontSize);
-        title.style.marginLeft = `${inset}em`;
-        title.style.fontSize = `calc(var(--column) * ${em / (title.getBoundingClientRect().width + inset * em)})`;
-      });
-    fit();
-    document.fonts.load('1em "Mona Sans Variable"').then(fit);
-  }, []);
-  useEffect(() => covers(list.current!), []);
-
-  return (
-    <ul className="songs" ref={list}>
-      {SONGS.map(([title, artist, track, cover], i) => (
-        <li key={track} style={{ '--i': i, '--letters': title.length } as CSSProperties}>
-          <a className={title.length > 14 ? 'long' : undefined} href={`https://open.spotify.com/track/${track}`}>
-            {title}
-          </a>
-          <p className="by">
-            <img src={`https://i.scdn.co/image/ab67616d00001e02${cover}`} alt="" width={300} height={300} loading="lazy" crossOrigin="anonymous" />
-            {artist}
-          </p>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export default function Personal() {
   const [light, toggle] = useTheme();
 
@@ -203,8 +154,8 @@ export default function Personal() {
               />
             </h1>
             <p className="lede">
-              My projects are on the <a href="../">main page</a>. This one has my years so far, six favourite songs and what I
-              do away from a screen.
+              My projects are on the <a href="../">main page</a>. This one has my years so far and what I do away from a
+              screen.
             </p>
           </div>
         </section>
@@ -231,12 +182,6 @@ export default function Personal() {
               </div>
             ))}
           </dl>
-        </section>
-        <Seam />
-
-        <section id="songs">
-          <h2>Favourite songs</h2>
-          <Songs />
         </section>
         <Seam />
 
@@ -273,7 +218,7 @@ export default function Personal() {
 
         <section id="contact">
           <h2>Write to me</h2>
-          <p className="lede">About a project, a co-op, or the song this list is missing.</p>
+          <p className="lede">About a project or a co-op.</p>
           <p className="address">
             <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
           </p>

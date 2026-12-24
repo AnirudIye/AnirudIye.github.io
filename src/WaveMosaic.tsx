@@ -192,6 +192,7 @@ export default function WaveMosaic({ light }: { light: boolean }) {
 
       const boxes = [...document.querySelectorAll('.seam')].map(el => el.getBoundingClientRect());
       seams = boxes.map(b => b.top + b.height / 2 + scrollY);
+      while (seams.length < 4) seams.push(1e9); // a page with fewer sections stops short of the last colour
       half = innerHeight * 0.26; // colours change over about half a screen, whatever the gap between sections
       text = texts.flatMap(el => {
         const t = el.getBoundingClientRect();

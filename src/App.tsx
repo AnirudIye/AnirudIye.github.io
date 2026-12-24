@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useState, type CSSProperties, type MouseEvent } from 'react';
 import CommitMap from './CommitMap';
 import WaveMosaic from './WaveMosaic';
 import VariableProximity from './reactbits/VariableProximity';
@@ -38,7 +38,7 @@ export function Rail({ sections, light, onToggle }: RailProps) {
   }, [sections]);
 
   return (
-    <nav className="rail" aria-label="Sections">
+    <nav className="rail" aria-label="Sections" style={{ '--sections': sections.length } as CSSProperties}>
       {sections.map((s, i) => (
         <a
           key={s.id}
