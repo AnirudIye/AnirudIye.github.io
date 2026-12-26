@@ -97,7 +97,7 @@ const YEARS: [year: number, events: [month: string, what: ReactNode][]][] = [
         'September',
         <>
           I began computer science at the <a href={PLACES.waterloo}>University of Waterloo</a>, and finished the first term with a
-          GPA of 3.96 out of 4.0.
+          94% average.
         </>
       ],
       [
