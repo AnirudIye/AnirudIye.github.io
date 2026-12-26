@@ -127,7 +127,7 @@ export const PROJECTS: Project[] = [
     what: 'Picks a daily outfit from the clothes you own, using live weather and your calendar.',
     proof: '10 deploys with no rollbacks, each gated on 240+ tests.',
     stack: 'FastAPI, React, TypeScript, PostgreSQL',
-    shot: ['betterdresser.webp', 'BetterDresser outfit for today: a trench, striped tee, dark denim and white sneakers'],
+    shot: ['betterdresser.webp', 'BetterDresser home page: today\'s outfit picked for a breezy 14 degrees, beside the line Your wardrobe, styled by AI'],
     links: [
       ['Open the app', 'https://betterdresser.vercel.app/'],
       ['Source', 'https://github.com/AnirudIye/Wardrobe-builder-app']
