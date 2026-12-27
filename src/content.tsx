@@ -64,7 +64,7 @@ export const PROJECTS: Project[] = [
     stack: 'Java, Spring Boot, Kafka Streams, Python, scikit-learn, PostgreSQL',
     shot: ['railguard.webp', 'Railguard home page: a fraud model for instant payments that retrains when the fraud changes, beside a round trading desk in a crowd'],
     links: [
-      ['Visit the site', 'https://anirudiye.github.io/railguard/'],
+      ['Visit the site', 'https://anirud.ca/railguard/'],
       ['Source', 'https://github.com/AnirudIye/railguard']
     ]
   },
@@ -92,7 +92,7 @@ export const PROJECTS: Project[] = [
     shot: ['strikeline-light.webp', 'Strikeline scorecard: the model picked the winner 76.4% of the time, Kalshi and Polymarket 68.2%'],
     darkShot: ['strikeline-dark.webp', 'Strikeline home page: a live UFC model that predicts who wins after every round'],
     links: [
-      ['Visit the site', 'https://anirudiye.github.io/strikeline/'],
+      ['Visit the site', 'https://anirud.ca/strikeline/'],
       ['Source', 'https://github.com/AnirudIye/strikeline']
     ]
   },

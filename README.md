@@ -1,6 +1,6 @@
-# anirudiye.github.io
+# anirud.ca
 
-My personal site, live at [anirudiye.github.io](https://anirudiye.github.io). It uses React, TypeScript and Vite.
+My personal site, live at [anirud.ca](https://anirud.ca). It uses React, TypeScript and Vite.
 
 ```bash
 npm install
