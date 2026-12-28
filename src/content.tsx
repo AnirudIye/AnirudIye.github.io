@@ -120,7 +120,7 @@ export const PROJECTS: Project[] = [
     what: 'An iOS app that scans a room with LiDAR, then furnishes it from a description like "calm japandi bedroom" with pieces that fit. You can walk through the result in 3D or AR, and change it by typing "make it cheaper".',
     proof: 'Built in a day at UofTHacks Hack-or-Treat, on a team of four. It fits the furniture to your budget, gives you up to three layouts to choose from, and runs entirely on the phone.',
     stack: 'Swift, SwiftUI, RoomPlan, ARKit, SceneKit',
-    shot: ['poltar.webp', 'Three Poltar screens: a board of furnished rooms under a pumpkin banner, a bedroom layout in 3D, and a floor plan with typed changes'],
+    shot: ['poltar.webp', "Poltar on two iPhones beside its ghost-shaped P icon: a furnished bedroom in 3D, and the Halloween board of ready-made rooms"],
     links: [['Source', 'https://github.com/anujmish1229/poltar']]
   },
   {
@@ -140,7 +140,7 @@ export const PROJECTS: Project[] = [
     what: 'Picks a daily outfit from the clothes you own, using live weather and your calendar.',
     proof: '10 deploys with no rollbacks, each gated on 240+ tests.',
     stack: 'FastAPI, React, TypeScript, PostgreSQL',
-    shot: ['betterdresser.webp', 'BetterDresser home page: today\'s outfit picked for a breezy 14 degrees, beside the line Your wardrobe, styled by AI'],
+    shot: ['betterdresser.webp', "BetterDresser's outfit for today: a trench coat, striped tee, dark denim and white sneakers"],
     links: [
       ['Open the app', 'https://betterdresser.vercel.app/'],
       ['Source', 'https://github.com/AnirudIye/Wardrobe-builder-app']
