@@ -104,7 +104,8 @@ const YEARS: [year: number, events: [month: string, what: ReactNode][]][] = [
         'October',
         <>
           <a href="../#strikeline">Strikeline</a> came next, a model that predicts the winner of a UFC fight after every round.
-          By the end of the month, Clear A Yard had passed 16,800 visits.
+          By the end of the month, Clear A Yard had passed 16,800 visits. On Halloween, four of us built{' '}
+          <a href="../#poltar">Poltar</a>, an app that scans a room and furnishes it, in a day at UofTHacks Hack-or-Treat.
         </>
       ],
       [
