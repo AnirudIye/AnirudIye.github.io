@@ -48,12 +48,15 @@ export const PROJECTS: Project[] = [
   {
     id: 'kestrel',
     name: 'Kestrel',
-    short: 'an autonomous drone that targets people with a water gun (in development)',
-    what: 'An autonomous targeting drone: an F450 quadcopter that finds a person, tracks them and shoots them with water. A Raspberry Pi 4 detects faces with OpenCV and turns the drone until its water gun is on target, while PX4 handles flight over MAVLink and holds position by GPS.',
-    proof: "It has tracked a face in flight for up to 97 seconds, though we've only fired the gun on the ground so far. I'm building it with three others, and wrote the targeting that locks onto one person instead of jumping between people.",
+    short: 'an autonomous drone that follows people and sprays them with water',
+    what: 'An F450 quadcopter that finds a person and sprays them with water, either following them or hovering and turning to face them. A Raspberry Pi 4 detects faces with OpenCV and steers over MAVLink, while PX4 handles flight and holds position by GPS.',
+    proof: "In one flight it followed a walking person for 91 seconds and sprayed them 9 times. I built it with three others, and wrote the hover mode's targeting, which locks onto one person instead of jumping between people.",
     stack: 'Python, OpenCV, Raspberry Pi 4, PX4, MAVLink',
     shot: ['kestrel.webp', 'Kestrel in flight: a red and white quadcopter against a cloudy sky, with a water tank slung under it'],
-    links: [['Watch a test flight', `${import.meta.env.BASE_URL}kestrel.mp4`]] // the repo is private
+    links: [
+      ['Watch a test flight', `${import.meta.env.BASE_URL}kestrel.mp4`],
+      ['Source', 'https://github.com/aaronkoolkoder/kestrel']
+    ]
   },
   {
     id: 'railguard',
