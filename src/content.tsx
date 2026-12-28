@@ -118,7 +118,7 @@ export const PROJECTS: Project[] = [
     name: 'Poltar',
     short: 'an iPhone app that furnishes a scanned room',
     what: 'An iOS app that scans a room with LiDAR, then furnishes it from a description like "calm japandi bedroom" with pieces that fit. You can walk through the result in 3D or AR, and change it by typing "make it cheaper".',
-    proof: 'Built in a day at UofTHacks Hack-or-Treat, on a team of four. My part was the Halloween theme and the app icon.',
+    proof: 'Built in a day at UofTHacks Hack-or-Treat, on a team of four.',
     stack: 'Swift, SwiftUI, RoomPlan, ARKit, SceneKit',
     shot: ['poltar.webp', 'Three Poltar screens: a board of furnished rooms under a pumpkin banner, a bedroom layout in 3D, and a floor plan with typed changes'],
     links: [['Source', 'https://github.com/anujmish1229/poltar']]
